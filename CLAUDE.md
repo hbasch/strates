@@ -62,4 +62,4 @@ Voir maquettes/maquettes-pc.png (A en haut, B en bas, manche puis révélation) 
 1. Solo en local avec les 60 objets.
 2. Défi du jour, classement, partage.
 3. Salons multijoueur.
-4. Mise en ligne sur GitHub Pages.
+4. Mise en ligne sur GitHub Pages, puis ajout au portfolio : cloner le dépôt hbasch/hbasch.github.io, ajouter une entrée dans la liste "Tous les projets" (miniature = capture du jeu, titre, une ligne de description en français, lien vers le jeu), en copiant le format des entrées existantes (ex. Rangement Express). Montrer le résultat en local avant de pousser.

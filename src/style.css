@@ -75,3 +75,34 @@ input[type=range] { width: 100%; accent-color: var(--accent); height: 22px; curs
 .fin .gros { font-size: 72px; }
 .recap { display: grid; gap: 6px; width: 420px; text-align: left; font-size: 14px; }
 .recap div { display: flex; justify-content: space-between; background: var(--fond); padding: 8px 12px; border-radius: 10px; }
+
+/* accueil et salon */
+.accueil { margin: auto; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; width: 380px; }
+.logo.grand { font-size: 44px; }
+.accueil p { color: var(--texte2); font-size: 15px; line-height: 1.5; }
+.accueil .btn { width: 100%; }
+.btn.second { background: var(--carte); color: var(--texte); border: 1px solid var(--trait); }
+.btn.attente { background: var(--trait); color: var(--texte2); font-size: 13px; white-space: normal; max-width: 190px; padding: 0 14px; }
+.accueil input, .rejoindre input { height: 52px; border-radius: 14px; border: 1px solid var(--trait); background: var(--carte); color: var(--texte); font: 500 17px "Space Grotesk"; padding: 0 16px; width: 100%; text-align: center; }
+.rejoindre input { text-transform: uppercase; letter-spacing: .3em; }
+.rejoindre { display: flex; gap: 10px; width: 100%; }
+.rejoindre .btn { width: auto; height: 52px; }
+.ou { color: var(--texte2); font-size: 12px; }
+.erreur { color: #FF7A7A; font-size: 14px; min-height: 18px; }
+.lien { background: none; border: 0; color: var(--texte2); font: 500 14px Inter; cursor: pointer; }
+.code { font: 700 64px "Space Grotesk"; letter-spacing: .15em; color: var(--accent); }
+.joueurs { display: grid; gap: 8px; width: 100%; }
+.joueur, .rang { display: flex; align-items: center; gap: 10px; background: var(--carte); border-radius: 12px; padding: 10px 14px; font-size: 15px; }
+.joueur small { color: var(--texte2); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+.joueur i, .rang i { width: 12px; height: 12px; border-radius: 4px; flex: none; }
+.chrono { font: 700 18px "Space Grotesk"; background: var(--carte); padding: 5px 12px; border-radius: 10px; margin-left: 12px; }
+.chrono.urgent { color: #FF7A7A; }
+.classement { display: grid; gap: 6px; }
+.classement .rang { background: var(--fond); }
+.rang span { flex: 1; text-align: left; font-weight: 500; }
+.rang em { font-style: normal; color: var(--texte2); font-size: 11px; }
+.rang b { font: 700 16px "Space Grotesk"; min-width: 64px; text-align: right; }
+.rang.moi { outline: 1px solid var(--accent); }
+.classement.large { width: 420px; }
+.classement.large .rang { background: var(--carte); font-size: 17px; padding: 14px 16px; }
+.attente-hote { text-align: center; color: var(--texte2); height: 58px; line-height: 58px; }
