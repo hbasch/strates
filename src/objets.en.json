@@ -1,0 +1,428 @@
+{
+ "cma-168689": {
+  "titre": "Feline-shaped vessel",
+  "culture": "Moche (Peru)",
+  "materiau": "Ceramic",
+  "pays": "Peru"
+ },
+ "cma-155454": {
+  "titre": "Vase with ballplayer",
+  "culture": "Maya, Chocholá style",
+  "materiau": "Painted terracotta",
+  "pays": "Mexico"
+ },
+ "cma-143381": {
+  "titre": "Front face of a stela",
+  "culture": "Maya, El Perú-Waka'",
+  "materiau": "Limestone",
+  "pays": "Guatemala"
+ },
+ "cma-117905": {
+  "titre": "Commemorative head of an ancestor",
+  "culture": "Kingdom of Benin (Edo)",
+  "materiau": "Copper and iron alloy",
+  "pays": "Nigeria"
+ },
+ "cma-159000": {
+  "titre": "Head",
+  "culture": "Nok culture",
+  "materiau": "Terracotta",
+  "pays": "Nigeria"
+ },
+ "cma-152343": {
+  "titre": "Male figure",
+  "culture": "Djenné-Djenno (Mali)",
+  "materiau": "Terracotta",
+  "pays": "Mali"
+ },
+ "cma-155863": {
+  "titre": "Kandila (conical-footed vase)",
+  "culture": "Cycladic",
+  "materiau": "Marble",
+  "pays": "Greece"
+ },
+ "cma-144965": {
+  "titre": "Black-figure amphora",
+  "culture": "Greece, Attica",
+  "materiau": "Ceramic",
+  "pays": "Greece"
+ },
+ "cma-146072": {
+  "titre": "Kouros statuette",
+  "culture": "Etruscan",
+  "materiau": "Bronze",
+  "pays": "Italy"
+ },
+ "cma-138689": {
+  "titre": "Fangyou (square wine vessel)",
+  "culture": "China, Shang",
+  "materiau": "Bronze",
+  "pays": "China"
+ },
+ "cma-107361": {
+  "titre": "Miniature stove panel",
+  "culture": "China, Western Han",
+  "materiau": "Stamped terracotta",
+  "pays": "China"
+ },
+ "cma-112857": {
+  "titre": "Harpist",
+  "culture": "China, Tang",
+  "materiau": "Glazed terracotta",
+  "pays": "China"
+ },
+ "cma-98745": {
+  "titre": "Flower-shaped cup",
+  "culture": "Korea, Goryeo",
+  "materiau": "Celadon",
+  "pays": "South Korea"
+ },
+ "cma-152017": {
+  "titre": "\"Flame\" cooking vessel",
+  "culture": "Japan, Jōmon",
+  "materiau": "Terracotta",
+  "pays": "Japan"
+ },
+ "cma-170075": {
+  "titre": "Head of a disciple of Shiva",
+  "culture": "Khmer, Angkor",
+  "materiau": "Sandstone",
+  "pays": "Cambodia"
+ },
+ "cma-147010": {
+  "titre": "Standing Buddha",
+  "culture": "Gandhara, Kushan",
+  "materiau": "Schist",
+  "pays": "Pakistan"
+ },
+ "cma-111811": {
+  "titre": "Nataraja, Shiva as Lord of the Dance",
+  "culture": "South India, Chola",
+  "materiau": "Bronze",
+  "pays": "India"
+ },
+ "cma-138765": {
+  "titre": "Statue of Gudea",
+  "culture": "Mesopotamia, Neo-Sumerian",
+  "materiau": "Dolerite",
+  "pays": "Iraq"
+ },
+ "cma-123022": {
+  "titre": "Fragment of palace decoration",
+  "culture": "Achaemenid Persia, Persepolis",
+  "materiau": "Grey limestone",
+  "pays": "Iran"
+ },
+ "cma-94136": {
+  "titre": "Painter's box of the vizier Amenemope",
+  "culture": "Egypt, New Kingdom",
+  "materiau": "Boxwood",
+  "pays": "Egypt"
+ },
+ "cma-126198": {
+  "titre": "Statue of Minnefer walking",
+  "culture": "Egypt, Old Kingdom",
+  "materiau": "Painted limestone",
+  "pays": "Egypt"
+ },
+ "cma-110239": {
+  "titre": "Bust of a man",
+  "culture": "Rome, age of Augustus",
+  "materiau": "Bronze",
+  "pays": "Italy"
+ },
+ "cma-107310": {
+  "titre": "Ivory plaque with the Mother of God",
+  "culture": "Byzantium",
+  "materiau": "Ivory",
+  "pays": "Turkey"
+ },
+ "cma-104693": {
+  "titre": "The Spitzer Cross",
+  "culture": "France, Limoges",
+  "materiau": "Gilt copper and enamel",
+  "pays": "France"
+ },
+ "cma-137319": {
+  "titre": "Daniel in the lions' den",
+  "culture": "Romanesque France",
+  "materiau": "Limestone",
+  "pays": "France"
+ },
+ "cma-112876": {
+  "titre": "Portable altar of Countess Gertrude",
+  "culture": "Romanesque Lower Saxony",
+  "materiau": "Gold and cloisonné enamel",
+  "pays": "Germany"
+ },
+ "cma-119014": {
+  "titre": "Mirror case: chess players",
+  "culture": "France, Gothic Paris",
+  "materiau": "Ivory",
+  "pays": "France"
+ },
+ "cma-168322": {
+  "titre": "Icon of the Mother of God",
+  "culture": "Venetian Crete",
+  "materiau": "Tempera on wood",
+  "pays": "Greece"
+ },
+ "cma-128300": {
+  "titre": "Lustre dish with a seated prince",
+  "culture": "Seljuk Iran, Kashan",
+  "materiau": "Lustred stonepaste",
+  "pays": "Iran"
+ },
+ "cma-157667": {
+  "titre": "Large dish with artichokes",
+  "culture": "Ottoman Empire, Iznik",
+  "materiau": "Painted stonepaste",
+  "pays": "Turkey"
+ },
+ "cma-126088": {
+  "titre": "Feline-shaped incense burner",
+  "culture": "Seljuk Iran, Khorasan",
+  "materiau": "Copper alloy",
+  "pays": "Iran"
+ },
+ "cma-108857": {
+  "titre": "Royal carpet",
+  "culture": "Safavid Iran, Isfahan",
+  "materiau": "Silk and metal thread",
+  "pays": "Iran"
+ },
+ "cma-170787": {
+  "titre": "A Mughal courtier",
+  "culture": "Mughal India, Akbar's court",
+  "materiau": "Gouache and gold on paper",
+  "pays": "India"
+ },
+ "cma-144268": {
+  "titre": "Hei-tiki pendant",
+  "culture": "Māori (New Zealand)",
+  "materiau": "Nephrite",
+  "pays": "New Zealand"
+ },
+ "cma-136929": {
+  "titre": "Rei miro gorget",
+  "culture": "Rapa Nui (Easter Island)",
+  "materiau": "Wood",
+  "pays": "Chile"
+ },
+ "cma-95249": {
+  "titre": "Betel box",
+  "culture": "Maranao (Philippines)",
+  "materiau": "Brass inlaid with silver",
+  "pays": "Philippines"
+ },
+ "cma-148152": {
+  "titre": "Mask",
+  "culture": "Dogon (Mali)",
+  "materiau": "Painted wood",
+  "pays": "Mali"
+ },
+ "cma-119617": {
+  "titre": "Khipu (knotted cords)",
+  "culture": "Inca (Peru)",
+  "materiau": "Knotted fibers",
+  "pays": "Peru"
+ },
+ "cma-160804": {
+  "titre": "Double-bat bowl",
+  "culture": "Tairona (Colombia)",
+  "materiau": "Terracotta",
+  "pays": "Colombia"
+ },
+ "cma-127239": {
+  "titre": "Seated man carrying maize",
+  "culture": "Aztec",
+  "materiau": "Painted stone",
+  "pays": "Mexico"
+ },
+ "cma-144815": {
+  "titre": "Writing box with Europeans",
+  "culture": "Japan, Edo period",
+  "materiau": "Lacquered wood",
+  "pays": "Japan"
+ },
+ "cma-147003": {
+  "titre": "Footed dish with mythical beasts",
+  "culture": "China, Tang",
+  "materiau": "Gilt silver",
+  "pays": "China"
+ },
+ "cma-122324": {
+  "titre": "Large dish: boar hunt",
+  "culture": "Italy, Urbino",
+  "materiau": "Earthenware (maiolica)",
+  "pays": "Italy"
+ },
+ "cma-128088": {
+  "titre": "Plate from the Swan Service",
+  "culture": "Germany, Meissen",
+  "materiau": "Porcelain",
+  "pays": "Germany"
+ },
+ "cma-126717": {
+  "titre": "The King's tureen",
+  "culture": "France, Sèvres",
+  "materiau": "Soft-paste porcelain",
+  "pays": "France"
+ },
+ "cma-675579": {
+  "titre": "Flower pyramid",
+  "culture": "Netherlands, Delft",
+  "materiau": "Earthenware",
+  "pays": "Netherlands"
+ },
+ "cma-148133": {
+  "titre": "Stag-shaped standard finial",
+  "culture": "Hittite, Eastern Anatolia",
+  "materiau": "Bronze",
+  "pays": "Turkey"
+ },
+ "cma-162338": {
+  "titre": "Vase with a deity mask",
+  "culture": "Olmec, Central Mexico",
+  "materiau": "Ceramic",
+  "pays": "Mexico"
+ },
+ "cma-138881": {
+  "titre": "Mural fragment",
+  "culture": "Teotihuacan",
+  "materiau": "Fresco",
+  "pays": "Mexico"
+ },
+ "cma-151830": {
+  "titre": "Water jar",
+  "culture": "Ancestral Pueblo (United States)",
+  "materiau": "Ceramic",
+  "pays": "United States"
+ },
+ "cma-150722": {
+  "titre": "Heraldic lion",
+  "culture": "Champa (Vietnam)",
+  "materiau": "Sandstone",
+  "pays": "Vietnam"
+ },
+ "cma-144893": {
+  "titre": "Head of a male deity",
+  "culture": "Dvaravati, Thailand",
+  "materiau": "Sandstone",
+  "pays": "Thailand"
+ },
+ "cma-144961": {
+  "titre": "Green Tara (thangka)",
+  "culture": "Central Tibet",
+  "materiau": "Pigments on cloth",
+  "pays": "China (Tibet)"
+ },
+ "cma-151000": {
+  "titre": "Goddess Uma",
+  "culture": "Nepal",
+  "materiau": "Gilt bronze and stones",
+  "pays": "Nepal"
+ },
+ "cma-154782": {
+  "titre": "Dragon-shaped ewer",
+  "culture": "Vietnam (Annam)",
+  "materiau": "Porcelain",
+  "pays": "Vietnam"
+ },
+ "cma-136918": {
+  "titre": "Gold weight: fish",
+  "culture": "Asante (Ghana)",
+  "materiau": "Copper alloy",
+  "pays": "Ghana"
+ },
+ "cma-456947": {
+  "titre": "Royal ceremonial headdress (umnqwazi)",
+  "culture": "Xhosa (South Africa)",
+  "materiau": "Glass beads and fibers",
+  "pays": "South Africa"
+ },
+ "cma-168731": {
+  "titre": "Power figure (nkisi)",
+  "culture": "Kongo (Congo)",
+  "materiau": "Wood and organic materials",
+  "pays": "Congo"
+ },
+ "cma-99419": {
+  "titre": "Millefiori bowl",
+  "culture": "Rome (Italy)",
+  "materiau": "Glass",
+  "pays": "Italy"
+ },
+ "smk-KMS5506": {
+  "titre": "Cupid",
+  "culture": "Rome, by François Duquesnoy (Flanders)",
+  "materiau": "Bronze",
+  "pays": "Italy"
+ },
+ "rijks-BK_NM_621": {
+  "titre": "Portable reliquary",
+  "culture": "Romanesque Norway",
+  "materiau": "Walrus ivory",
+  "pays": "Norway"
+ },
+ "rijks-BK_16090": {
+  "titre": "Chalice commissioned by Tilman van Herckenrode",
+  "culture": "Prince-Bishopric of Liège",
+  "materiau": "Silver",
+  "pays": "Belgium"
+ },
+ "rijks-BK_NM_34": {
+  "titre": "Spouted jug known as \"Jan Steen's jug\"",
+  "culture": "Germany, Siegburg",
+  "materiau": "Stoneware with silver lid",
+  "pays": "Germany"
+ },
+ "rijks-BK_NM_12400_443": {
+  "titre": "Tile panel with Guanyin",
+  "culture": "Netherlands, Delft",
+  "materiau": "Earthenware",
+  "pays": "Netherlands"
+ },
+ "rijks-BK_NM_12088": {
+  "titre": "Venus",
+  "culture": "Florence, Elias de Witte (Flanders)",
+  "materiau": "Bronze",
+  "pays": "Italy"
+ },
+ "si-NMAfA-S20080004": {
+  "titre": "Archer figure",
+  "culture": "Inland Niger Delta (Mali)",
+  "materiau": "Terracotta",
+  "pays": "Mali"
+ },
+ "si-NMAfA-D20000303": {
+  "titre": "Reclining figure",
+  "culture": "Ségou region (Mali)",
+  "materiau": "Terracotta",
+  "pays": "Mali"
+ },
+ "si-NMAfA-S20050007": {
+  "titre": "Male figure",
+  "culture": "Sierra Leone and Guinea",
+  "materiau": "Stone",
+  "pays": "Sierra Leone"
+ },
+ "si-NMAfA-S20080001-000002": {
+  "titre": "Female figure",
+  "culture": "Owo (Nigeria)",
+  "materiau": "Ivory",
+  "pays": "Nigeria"
+ },
+ "si-NMAfA-S20140009": {
+  "titre": "Crucifix",
+  "culture": "Kingdom of Kongo (DR Congo)",
+  "materiau": "Brass",
+  "pays": "DR Congo"
+ },
+ "si-NMAfA-D20060330-000002": {
+  "titre": "Male figure",
+  "culture": "Isu Kingdom, Grassfields (Cameroon)",
+  "materiau": "Wood",
+  "pays": "Cameroon"
+ }
+}

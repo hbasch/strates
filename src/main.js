@@ -1,108 +1,168 @@
-import 'leaflet/dist/leaflet.css';
+import '@fontsource/silkscreen/400.css';
+import '@fontsource/silkscreen/700.css';
+import '@fontsource/space-mono/400.css';
+import '@fontsource/space-mono/700.css';
 import './style.css';
-import { objets, MANCHES, fmt, annee, plage, tirerNouveaux, entete, calcul, creerCarte, nettoyerCarte, pin, L } from './outils.js';
+import { objets, MANCHES, COULEURS, fmt, annee, plage, tirerNouveaux, barre, statut, fenetre, photo, calcul, creerCarte, nettoyerCarte, echapper, COUCHES, regle } from './outils.js';
 import { ecranDeviner } from './jeu.js';
-import { ecranSalonAccueil } from './multi.js';
+import { ecranSalonAccueil, quitterSalon } from './multi.js';
 import { supabaseDispo } from './supa.js';
 import { publierScore, ecranClassement } from './classement.js';
+import { t, tr, getLang, setLang } from './i18n.js';
 
 const app = document.getElementById('app');
 let partie; // { objets, manche, total, resultats }
+let rafraichir = null; // redessine l'écran courant (changement de langue)
+const ecran = f => { rafraichir = f; f(); };
+
+const BOL = `<svg role="img" aria-label="" width="46" height="40" viewBox="0 0 230 200" fill="#FFFDF5" stroke="#15130F" stroke-width="4" stroke-linejoin="round"><path d="M20 70 Q115 40 210 70 Q200 160 115 175 Q30 160 20 70Z"/><path d="M20 70 Q115 100 210 70" fill="none"/><path d="M70 120 q15 -12 30 0 q-15 12 -30 0z M130 128 q15 -12 30 0 q-15 12 -30 0z" fill="#15130F"/><path d="M85 175 h60 v12 h-60z"/></svg>`;
+const ICONES = {
+  salon: '<svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#15130F" stroke-width="3" stroke-linejoin="round"><path d="M4 10h10l3 4h15v16H4z" fill="#FF5A1F"/></svg>',
+  solo: '<svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#15130F" stroke-width="3" stroke-linejoin="round"><rect x="6" y="6" width="24" height="24" fill="#FF5A1F"/><circle cx="13" cy="13" r="2" fill="#15130F"/><circle cx="23" cy="23" r="2" fill="#15130F"/><circle cx="18" cy="18" r="2" fill="#15130F"/></svg>',
+  classement: '<svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#15130F" stroke-width="3" stroke-linejoin="round"><path d="M10 5h16v10a8 8 0 0 1-16 0z" fill="#FF5A1F"/><path d="M18 23v6M11 31h14"/></svg>'
+};
+const icone = (nav, svg, nom) => `<div class="icone" data-nav="${nav}"><div class="icone-carre">${svg}</div><span>${nom}</span></div>`;
 
 /* ---------- accueil ---------- */
 function accueil() {
-  nettoyerCarte();
-  app.innerHTML = `<div class="accueil">
-    <div class="logo grand">STRATES</div>
-    <p>Un objet de musée, une photo. Où et quand a-t-il été fabriqué ?</p>
-    <button class="btn" id="solo">Partie solo →</button>
-    <button class="btn second" id="salon">Salon entre amis →</button>
-    ${supabaseDispo() ? '<button class="btn second" id="classement">Classement du jour →</button>' : ''}
-  </div>`;
+  nettoyerCarte(); quitterSalon();
+  const miniatures = [[18, 10, 3, 88, 28], [230, 80, 1, 300, 98], [40, 200, -1, 110, 218], [240, 320, -3, 310, 338], [60, 420, 4, 130, 438]]
+    .map(([x, y, r, lx, ly], i) => `<div class="vignette" style="left:${x}px;top:${y}px;transform:rotate(${r}deg)">${BOL}</div><span class="num" style="left:${lx}px;top:${ly}px">#${i + 1}</span>`).join('');
+  app.innerHTML = `${barre({ droite: `<span class="date">${new Date().toLocaleDateString(getLang() === 'fr' ? 'fr-FR' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}</span>` })}
+  <main class="bureau">
+    <div class="icones">${icone('salon', ICONES.salon, t('icone_salon'))}${icone('solo', ICONES.solo, t('icone_solo'))}${supabaseDispo() ? icone('classement', ICONES.classement, t('icone_classement')) : ''}</div>
+    ${fenetre('BIENVENUE.TXT', `<h1>${t('accueil_titre')}</h1><p class="intro">${t('accueil_txt')}</p>
+      <div class="rang-btn"><button class="btn" id="solo">${t('ouvrir_partie')}</button><span class="gris">${t('accueil_info')}</span></div>`, { cls: 'f-bienvenue' })}
+    ${fenetre(t('coupe_accueil'), `<div class="coupe-deco">${COUCHES.map(c => `<div class="h-${c.id}"></div>`).join('')}${miniatures}</div>`, { cls: 'f-deco' })}
+    <div class="tampon grand" style="left:590px;bottom:60px;transform:rotate(-12deg)"><span>${MANCHES}</span><b>${t('tampon_objets')}</b></div>
+  </main>`;
   document.getElementById('solo').onclick = nouvellePartie;
-  document.getElementById('salon').onclick = () => ecranSalonAccueil(app, accueil);
-  const bc = document.getElementById('classement');
-  if (bc) bc.onclick = () => ecranClassement(app, { retour: accueil });
 }
 
-/* ---------- solo ---------- */
-function enteteSolo() {
-  return entete({ manche: partie.manche, total: partie.total, fait: partie.resultats.length });
+/* ---------- règles ---------- */
+function regles() {
+  const m = document.createElement('div');
+  m.className = 'modale';
+  m.innerHTML = fenetre(t('regles_titre'), `<div class="texte-regles">${t('regles_txt')}</div><button class="btn" id="fermer-regles">${t('fermer')}</button>`, { cls: 'f-regles' });
+  m.onclick = e => { if (e.target === m) m.remove(); };
+  document.body.appendChild(m);
+  document.getElementById('fermer-regles').onclick = () => m.remove();
 }
+
+/* navigation de la barre de menu */
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-nav]');
+  if (!a) return;
+  const n = a.dataset.nav;
+  if (n === 'langue') { setLang(getLang() === 'fr' ? 'en' : 'fr'); (rafraichir ?? accueil)(); return; }
+  if (n === 'regles') return regles();
+  quitterSalon();
+  if (n === 'accueil') ecran(accueil);
+  else if (n === 'solo') nouvellePartie();
+  else if (n === 'salon') ecran(() => ecranSalonAccueil(app, () => ecran(accueil)));
+  else if (n === 'classement') ecran(() => ecranClassement(app, { retour: () => ecran(accueil) }));
+});
+
+/* ---------- solo ---------- */
+const enteteSolo = () => barre({ droite: statut({ manche: partie.manche, total: partie.total }) });
+
 function nouvellePartie() {
   partie = { objets: tirerNouveaux(objets, MANCHES), manche: 0, total: 0, resultats: [] };
   ecranManche();
 }
 function ecranManche() {
+  rafraichir = null;
   const o = partie.objets[partie.manche];
   ecranDeviner(app, o, {
-    entete: enteteSolo(),
+    entete: enteteSolo(), numero: partie.manche,
     onValider: g => {
       const r = calcul(o, g);
       partie.resultats.push(r); partie.total += r.pts;
-      ecranRevelation(o, r);
+      ecran(() => ecranRevelation(o, r));
     }
   });
 }
+
 function ecranRevelation(o, r) {
   nettoyerCarte();
-  const derniere = partie.manche === MANCHES - 1;
+  const x = tr(o), derniere = partie.manche === MANCHES - 1;
+  const num = String(partie.manche + 1).padStart(2, '0');
   app.innerHTML = `${enteteSolo()}
-  <div class="corps revele">
-    <div class="carte" id="carte"></div>
-    <div class="panneau">
-      <div class="gros">+${fmt(r.pts)}<small>sur 10 000</small></div>
-      <div class="deux">
-        <div class="stat"><small>Lieu</small><div class="chiffre">${fmt(r.ptsLieu)}</div><span>${fmt(r.km)} km d'écart</span></div>
-        <div class="stat"><small>Époque</small><div class="chiffre">${fmt(r.ptsEpoque)}</div><span>${r.ecart === 0 ? 'dans la fourchette' : fmt(r.ecart) + ' ans d\'écart'}</span></div>
-      </div>
-      <div class="fiche">
-        <img src="${o.image}" alt="" />
-        <div><h2>${o.titre}</h2><p>${o.culture}<br>${o.pays}<br>${plage(o)}<br>Ta réponse : ${annee(r.annee)}<br>${o.musee}</p><a href="${o.lien}" target="_blank" rel="noopener">Voir au musée ↗</a></div>
-      </div>
+  <main class="scene revele">
+    ${fenetre('CARTE.MAP - ' + t('resultat').toUpperCase(), '<div class="carte" id="carte"></div>', { cls: 'f-carte' })}
+    ${fenetre('FICHE_' + num + '.TXT', `
+      <div class="fiche-tete">${photo(o.image, 'mini')}<div><h2>${x.titre}</h2><p class="gris">${x.culture} · ${x.pays}</p></div></div>
+      <div class="ligne-pts"><span>${t('lieu')} · ${fmt(r.km)} km</span><i></i><b>${fmt(r.ptsLieu)}</b></div>
+      <div class="ligne-pts"><span>${t('epoque')} · ${r.ecart === 0 ? t('dans_fourchette') : t('ans_ecart', { n: fmt(r.ecart) })}</span><i></i><b>${fmt(r.ptsEpoque)}</b></div>
+      ${regle(o, r.annee)}
+      <p class="texte">${plage(o)}<br>${echapper(o.musee)} · <a href="${o.lien}" target="_blank" rel="noopener">${t('voir_musee')}</a></p>
       <div class="espace"></div>
-      <button class="btn" id="suite">${derniere ? 'Voir mon score →' : 'Manche suivante →'}</button>
-    </div>
-  </div>`;
+      <div class="tampon" style="right:26px;bottom:92px;transform:rotate(-8deg)"><b>+${fmt(r.pts)}</b><small>${t('sur_10000')}</small></div>
+      <button class="btn" id="suite">${derniere ? t('voir_score') : t('manche_suivante')}</button>`, { cls: 'f-fiche' })}
+  </main>`;
   const carte = creerCarte(document.getElementById('carte'));
-  const vrai = L.latLng(o.lat, o.lng);
-  L.marker(r.epingle, { icon: pin('toi') }).addTo(carte).bindTooltip('Ton épingle', { permanent: true, direction: 'top', offset: [0, -10], className: 'etiquette' });
-  L.marker(vrai, { icon: pin('vrai') }).addTo(carte).bindTooltip('Vrai lieu', { permanent: true, direction: 'bottom', offset: [0, 10], className: 'etiquette vrai' });
-  L.polyline([r.epingle, vrai], { color: '#F2EFEA', weight: 2, dashArray: '6 6' }).addTo(carte);
-  carte.fitBounds(L.latLngBounds([r.epingle, vrai]), { padding: [90, 90], maxZoom: 5, animate: false });
+  const vrai = { lat: o.lat, lng: o.lng };
+  carte.ligne(r.epingle, vrai);
+  carte.distance(r.epingle, vrai, r.km);
+  carte.piquet(r.epingle.lat, r.epingle.lng, partie.manche + 1, { etiquette: t('ton_piquet') });
+  carte.vrai(vrai.lat, vrai.lng);
+  carte.cadrer([r.epingle, vrai]);
   document.getElementById('suite').onclick = () => {
     partie.manche++;
-    derniere ? ecranFin() : ecranManche();
-  };
-}
-function ecranFin() {
-  nettoyerCarte();
-  const lignes = partie.objets.map((o, i) => `<div><span>${i + 1}. ${o.titre}</span><b>${fmt(partie.resultats[i].pts)}</b></div>`).join('');
-  const peutPublier = supabaseDispo();
-  app.innerHTML = `${enteteSolo()}
-  <div class="corps"><div class="fin">
-    <div class="manche">Partie terminée</div>
-    <div class="gros">${fmt(partie.total)}</div>
-    <div class="manche">sur 50 000</div>
-    <div class="recap">${lignes}</div>
-    ${peutPublier ? '<input id="pseudo" class="champ" maxlength="14" placeholder="Ton pseudo" />' : ''}
-    <button class="btn" id="principal">${peutPublier ? 'Publier mon score →' : 'Rejouer →'}</button>
-    ${peutPublier ? '<button class="lien" id="rejouer">Rejouer sans publier</button><div class="erreur" id="erreur"></div>' : ''}
-  </div></div>`;
-  if (!peutPublier) { document.getElementById('principal').onclick = accueil; return; }
-  const champ = document.getElementById('pseudo');
-  champ.value = localStorage.getItem('pseudo') || '';
-  document.getElementById('rejouer').onclick = accueil;
-  const bouton = document.getElementById('principal');
-  bouton.onclick = async () => {
-    const pseudo = champ.value.trim();
-    if (!pseudo) { document.getElementById('erreur').textContent = 'Choisis un pseudo.'; return; }
-    localStorage.setItem('pseudo', pseudo);
-    bouton.disabled = true; bouton.textContent = 'Envoi…';
-    const id = await publierScore(pseudo, partie.total);
-    if (id === null) { bouton.disabled = false; bouton.textContent = 'Publier mon score →'; document.getElementById('erreur').textContent = 'Envoi impossible, réessaie.'; return; }
-    ecranClassement(app, { surligner: id, bouton: 'Rejouer →', retour: accueil });
+    derniere ? ecran(ecranFin) : ecranManche();
   };
 }
 
-accueil();
+/* ---------- fin de partie ---------- */
+const casePts = p => (p >= 4000 ? 'o' : p >= 2500 ? 'h' : 'b');
+const EMOJI = { o: '🟧', h: '🟨', b: '⬜' };
+
+function ecranFin() {
+  nettoyerCarte();
+  const peutPublier = supabaseDispo();
+  const lignes = partie.objets.map((o, i) => {
+    const r = partie.resultats[i], x = tr(o);
+    return `<div class="manche-ligne">${photo(o.image, 'mini')}
+      <div class="mt"><b>${x.titre}</b><small class="gris">${x.pays}, ${plage(o)}</small></div>
+      <div class="barres"><div class="barre-s"><i class="o" style="width:${(r.ptsLieu / 5000) * 100}%"></i></div><div class="barre-s"><i class="h" style="width:${(r.ptsEpoque / 5000) * 100}%"></i></div></div>
+      <b class="total">${fmt(r.pts)}</b></div>`;
+  }).join('');
+  const grille = partie.resultats.map(r => `<span class="cr ${casePts(r.ptsLieu)}"></span><span class="cr ${casePts(r.ptsEpoque)}"></span>`).join('');
+  app.innerHTML = `${enteteSolo()}
+  <main class="scene fin">
+    ${fenetre('RESULTAT.TXT', `
+      <div class="score-geant">${fmt(partie.total)}<small>${t('sur_50000')}</small></div>
+      <div class="legende"><span><i class="o"></i>${t('legende_lieu')}</span><span><i class="h"></i>${t('legende_epoque')}</span></div>
+      <div class="manches-liste">${lignes}</div>`, { cls: 'f-resultat' })}
+    ${fenetre('PARTAGER.TXT', `
+      <b class="petit-titre centre">STRATES</b>
+      <div class="grille-partage">${grille}</div>
+      <p class="gris centre petit">${t('partager_sous')}</p>
+      <button class="btn" id="copier">${t('copier_resultat')}</button>
+      ${peutPublier ? `<input id="pseudo" class="champ" maxlength="14" placeholder="${t('pseudo')}" /><button class="btn second" id="publier">${t('publier')}</button><div class="erreur" id="erreur"></div>` : ''}
+      <button class="btn second" id="rejouer">${t('rejouer')}</button>`, { cls: 'f-partage' })}
+  </main>`;
+  document.getElementById('rejouer').onclick = nouvellePartie;
+  document.getElementById('copier').onclick = async e => {
+    const texte = `STRATES ${fmt(partie.total)} / 50 000\n${partie.resultats.map(r => EMOJI[casePts(r.ptsLieu)] + EMOJI[casePts(r.ptsEpoque)]).join('\n')}\n${location.origin}${location.pathname}`;
+    try { await navigator.clipboard.writeText(texte); e.target.textContent = t('copie'); } catch { window.prompt('', texte); }
+  };
+  if (!peutPublier) return;
+  const champ = document.getElementById('pseudo');
+  champ.value = localStorage.getItem('pseudo') || '';
+  const bouton = document.getElementById('publier');
+  bouton.onclick = async () => {
+    const pseudo = champ.value.trim();
+    if (!pseudo) { document.getElementById('erreur').textContent = t('choisis_pseudo'); return; }
+    localStorage.setItem('pseudo', pseudo);
+    bouton.disabled = true; bouton.textContent = t('envoi');
+    const id = await publierScore(pseudo, partie.total);
+    if (id === null) { bouton.disabled = false; bouton.textContent = t('publier'); document.getElementById('erreur').textContent = t('envoi_impossible'); return; }
+    ecran(() => ecranClassement(app, { surligner: id, bouton: t('rejouer'), retour: nouvellePartie }));
+  };
+}
+
+/* lien d'invitation : ?salon=CODE ouvre directement l'écran du salon */
+const codeUrl = new URLSearchParams(location.search).get('salon');
+if (codeUrl && supabaseDispo()) ecran(() => ecranSalonAccueil(app, () => ecran(accueil), codeUrl.toUpperCase().slice(0, 5)));
+else ecran(accueil);

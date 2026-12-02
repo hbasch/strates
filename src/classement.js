@@ -1,7 +1,7 @@
 import { getClient } from './supa.js';
-import { fmt, nettoyerCarte } from './outils.js';
+import { fmt, nettoyerCarte, barre, fenetre, echapper } from './outils.js';
+import { t } from './i18n.js';
 
-const echapper = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const aujourdhui = () => new Date().toISOString().slice(0, 10); // jour UTC, comme la base
 
 /* Publie un score, renvoie l'id de la ligne (ou null si échec) */
@@ -16,12 +16,18 @@ export function ecranClassement(app, opts) {
   nettoyerCarte();
   let onglet = 'jour';
   const dessiner = async () => {
-    app.innerHTML = `<div class="accueil large">
-      <div class="logo grand">CLASSEMENT</div>
-      <div class="onglets"><button class="${onglet === 'jour' ? 'actif' : ''}" data-o="jour">Aujourd'hui</button><button class="${onglet === 'tout' ? 'actif' : ''}" data-o="tout">Tous les temps</button></div>
-      <div class="liste" id="liste"><p>Chargement…</p></div>
-      <button class="btn" id="retour">${opts.bouton || '← Retour'}</button>
-    </div>`;
+    app.innerHTML = `${barre({ droite: `<span>${t(onglet === 'jour' ? 'aujourdhui' : 'tous_temps')}</span>` })}
+    <main class="scene classement">
+      ${fenetre('TON_RANG.TXT', `
+        <span class="gris">${t('ton_rang')}</span>
+        <div class="rang-geant" id="mon-rang">&ndash;</div>
+        <div class="espace"></div>
+        <p class="gris petit">${t('classement_note')}</p>
+        <button class="btn second" id="retour">${opts.bouton || t('retour')}</button>`, { cls: 'f-rang' })}
+      ${fenetre(t('classement_titre'), `
+        <div class="segment onglets"><button class="${onglet === 'jour' ? 'actif' : ''}" data-o="jour">${t('aujourdhui')}</button><button class="${onglet === 'tout' ? 'actif' : ''}" data-o="tout">${t('tous_temps')}</button></div>
+        <div class="liste" id="liste"><p>${t('chargement')}</p></div>`, { cls: 'f-liste' })}
+    </main>`;
     app.querySelectorAll('.onglets button').forEach(b => (b.onclick = () => { onglet = b.dataset.o; dessiner(); }));
     document.getElementById('retour').onclick = opts.retour;
     let q = getClient().from('scores').select('id,pseudo,score').order('score', { ascending: false }).limit(50);
@@ -29,10 +35,12 @@ export function ecranClassement(app, opts) {
     const { data, error } = await q;
     const liste = document.getElementById('liste');
     if (!liste) return;
-    if (error) { liste.innerHTML = '<p>Impossible de charger le classement.</p>'; return; }
-    if (!data.length) { liste.innerHTML = '<p>Aucun score pour l\'instant. Sois le premier !</p>'; return; }
-    const med = ['🥇', '🥈', '🥉'];
-    liste.innerHTML = data.map((r, i) => `<div class="rang ${r.id === opts.surligner ? 'moi' : ''}"><span>${med[i] ?? i + 1 + '.'} ${echapper(r.pseudo)}</span><b>${fmt(r.score)}</b></div>`).join('');
+    if (error) { liste.innerHTML = `<p>${t('impossible_charger')}</p>`; return; }
+    if (!data.length) { liste.innerHTML = `<p>${t('aucun_score')}</p>`; return; }
+    const max = Math.max(50000, data[0].score);
+    liste.innerHTML = data.map((r, i) => `<div class="rang-ligne ${r.id === opts.surligner ? 'moi' : ''}"><span class="n">${i + 1}</span><span class="nom-j">${echapper(r.pseudo)}${r.id === opts.surligner ? ' (' + t('toi') + ')' : ''}</span><div class="barre-s"><i class="h" style="width:${(r.score / max) * 100}%"></i></div><b>${fmt(r.score)}</b></div>`).join('');
+    const moi = data.findIndex(r => r.id === opts.surligner);
+    if (moi >= 0) document.getElementById('mon-rang').innerHTML = `${moi + 1}<small> / ${data.length}</small>`;
   };
   dessiner();
 }

@@ -1,15 +1,18 @@
-import L from 'leaflet';
-import monde from './monde.json';
 import objets from './objets.json';
 import pays from './pays.json';
+import { t, getLang, nomPays } from './i18n.js';
+import { supabaseDispo } from './supa.js';
 
 export { objets };
 export const MANCHES = 5;
-export const COULEURS = ['#FF9A4D', '#4DB6FF', '#7BE08A', '#FF6B8A', '#C58BFF', '#FFD84D', '#4DE0D0', '#FF8A4D'];
+export const COULEURS = ['#FF5A1F', '#F58FB5', '#4D6BFF', '#F5CC3D', '#2FA866', '#8A5CD6', '#17A9B5', '#15130F'];
 
-export const fmt = n => Math.round(n).toLocaleString('fr-FR').replace(/[  ]/g, ' ');
-export const annee = y => (y < 0 ? `${-y} av. J.-C.` : `${y}`);
-export const plage = o => (o.annee_debut === o.annee_fin ? annee(o.annee_debut) : `${annee(o.annee_debut)} à ${annee(o.annee_fin)}`);
+export const echapper = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const fmt = n => Math.round(n).toLocaleString('fr-FR').replace(/[  ]/g, ' ');
+export const annee = y => (y < 0 ? t('av_jc', { n: -y }) : `${y}`);
+export const plage = o => (o.annee_debut === o.annee_fin ? annee(o.annee_debut) : `${annee(o.annee_debut)} ${t('a')} ${annee(o.annee_fin)}`);
+export const tirer = (tab, n) => [...tab].sort(() => Math.random() - 0.5).slice(0, n);
+
 /* tire n objets pas encore vus (mémoire dans le navigateur), repart de zéro quand il n'en reste plus assez */
 export function tirerNouveaux(tab, n) {
   let vus = [];
@@ -20,7 +23,6 @@ export function tirerNouveaux(tab, n) {
   try { localStorage.setItem('vus', JSON.stringify([...vus, ...choix.map(o => o.id)])); } catch {}
   return choix;
 }
-export const tirer = (tab, n) => [...tab].sort(() => Math.random() - 0.5).slice(0, n);
 
 export function distanceKm(a, b) {
   const R = 6371, r = x => (x * Math.PI) / 180;
@@ -41,26 +43,206 @@ export function calcul(o, g) {
   if (!g || g.lat == null) return { epingle: null, annee: g?.annee ?? null, km: null, ecart: null, ptsLieu: 0, ptsEpoque: 0, pts: 0 };
   const km = distanceKm(g, o), ecart = ecartAnnees(g.annee, o);
   const ptsLieu = pointsLieu(km), ptsEpoque = pointsEpoque(ecart);
-  return { epingle: L.latLng(g.lat, g.lng), annee: g.annee, km, ecart, ptsLieu, ptsEpoque, pts: ptsLieu + ptsEpoque };
+  return { epingle: { lat: g.lat, lng: g.lng }, annee: g.annee, km, ecart, ptsLieu, ptsEpoque, pts: ptsLieu + ptsEpoque };
 }
 
-export function entete({ manche, total, fait, gauche = '', droite = '' }) {
-  const barres = Array.from({ length: MANCHES }, (_, i) => `<i class="${i < fait ? 'fait' : ''}"></i>`).join('');
-  return `<div class="entete"><span class="logo">STRATES</span>${gauche}<span class="manche">Manche ${Math.min(manche + 1, MANCHES)} / ${MANCHES}</span><div class="barres">${barres}</div>${droite}<div class="score">${fmt(total)}<small>pts</small></div></div>`;
+/* ---------- composants d'interface ---------- */
+export function fenetre(titre, contenu, { cls = '', id = '' } = {}) {
+  return `<section class="fen ${cls}" ${id ? `id="${id}"` : ''}><header class="fen-titre"><i class="case"></i><b class="raies"></b><span>${titre}</span><b class="raies"></b></header><div class="fen-corps">${contenu}</div></section>`;
 }
 
-/* ---------- carte ---------- */
+/* photo en noir et blanc tramé */
+export const photo = (src, cls = '') => `<div class="photo ${cls}"><img src="${src}" alt="" draggable="false" /></div>`;
+
+/* barre de menu : gauche / droite = html en plus */
+export function barre({ gauche = '', droite = '' } = {}) {
+  return `<header class="menu"><nav class="menu-g">
+    <a data-nav="accueil" class="logo">STRATES</a>
+    <a data-nav="solo">${t('menu.jouer')}</a>
+    <a data-nav="salon">${t('menu.salon')}</a>
+    ${supabaseDispo() ? `<a data-nav="classement">${t('menu.classement')}</a>` : ''}
+    <a data-nav="regles">${t('menu.regles')}</a>${gauche}
+  </nav><div class="menu-d">${droite}<button class="langue" data-nav="langue" title="Langue / Language">${getLang() === 'fr' ? 'EN' : 'FR'}</button></div></header>`;
+}
+export const dateCourte = () => new Date().toLocaleDateString(getLang() === 'fr' ? 'fr-FR' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+export const statut = ({ manche, nb = MANCHES, total }) =>
+  `<span class="date">${dateCourte()}</span><b class="pts">${fmt(total)} ${t('pts')}</b><span>${t('manche_n', { n: Math.min(manche + 1, nb), nb })}</span>`;
+
+/* ---------- coupe de terrain (frise d'époque) ---------- */
+export const COUCHES = [
+  { id: 'contemp', debut: 1800, fin: 2000 },
+  { id: 'moderne', debut: 1500, fin: 1800 },
+  { id: 'moyen', debut: 1000, fin: 1500 },
+  { id: 'haut', debut: 500, fin: 1000 },
+  { id: 'antique', debut: -500, fin: 500 },
+  { id: 'fer', debut: -1200, fin: -500 },
+  { id: 'bronze', debut: -3000, fin: -1200 }
+]; // de la plus récente (en haut) à la plus ancienne (en bas)
+export const coupeHtml = (interactif = true) => `<div class="coupe" id="coupe" ${interactif ? 'tabindex="0" role="slider" aria-valuemin="-3000" aria-valuemax="2000" aria-valuenow="0"' : ''}>
+  ${COUCHES.map(c => `<div class="couche"><div class="nom"><b>${t('couche.' + c.id)}</b><small>${c.debut} / ${c.fin}</small></div><div class="hachure h-${c.id}"></div></div>`).join('')}
+  ${interactif ? '<div class="rail"><div class="cadre-annee" id="cadre"><span id="annee">0</span></div></div>' : ''}
+</div>`;
+/* année -> position 0..1 (0 = bord récent) et inversement */
+export function anneeVersPos(y) {
+  const i = Math.max(0, COUCHES.findIndex(c => y >= c.debut));
+  const c = COUCHES[i];
+  return (i + Math.min(1, Math.max(0, (c.fin - y) / (c.fin - c.debut)))) / COUCHES.length;
+}
+export function posVersAnnee(p) {
+  const x = Math.min(0.99999, Math.max(0, p)) * COUCHES.length, i = Math.floor(x), c = COUCHES[i];
+  return Math.round(c.fin - (x - i) * (c.fin - c.debut));
+}
+
+/* règle graduée -3000 à 2000 : plage vraie en orange, réponse du joueur en marque noire */
+const posAn = y => ((Math.min(2000, Math.max(-3000, y)) + 3000) / 5000) * 100;
+export function regle(o, reponse) {
+  const l = posAn(o.annee_debut), w = Math.max(0.8, posAn(o.annee_fin) - l);
+  return `<div class="regle"><div class="axe"></div>
+    <div class="plage-vraie" style="left:${l}%;width:${w}%"></div>
+    ${reponse != null ? `<div class="marque" style="left:${posAn(reponse)}%"></div><b class="lab-marque" style="left:${posAn(reponse)}%">${annee(reponse)}</b>` : ''}
+    <small class="g">-3000</small><small class="d">2000</small></div>`;
+}
+
+
+/* ---------- carte du monde (SVG fixe, projection Mercator) ---------- */
+const W = 2000, H = 1173, Y0 = 775.72, R = W / (2 * Math.PI);
+const merc = l => Math.log(Math.tan(Math.PI / 4 + (l * Math.PI) / 360));
+export const versPct = (lat, lng) => ({ x: ((lng + 180) / 360) * 100, y: ((Y0 - R * merc(lat)) / H) * 100 });
+export const depuisPct = (x, y) => {
+  const m = (Y0 - (y / 100) * H) / R;
+  return { lat: ((2 * Math.atan(Math.exp(m)) - Math.PI / 2) * 180) / Math.PI, lng: (x / 100) * 360 - 180 };
+};
+export function carre(lat, lng) {
+  const { x, y } = versPct(lat, lng);
+  const c = Math.min(11, Math.max(0, Math.floor((x / 100) * 12))), l = Math.min(7, Math.max(0, Math.floor((y / 100) * 8)));
+  return 'ABCDEFGHIJKL'[c] + (l + 1);
+}
+
+export class Carte {
+  constructor(el, { onClick = null, zoomMax = 8 } = {}) {
+    this.el = el; this.onClick = onClick; this.zoomMax = zoomMax;
+    this.z = 1; this.tx = 0; this.ty = 0; this.W0 = 1; this.H0 = 1; this.vw = 1; this.vh = 1;
+    el.classList.add('carte-vue');
+    const traits = Array.from({ length: 11 }, (_, i) => `<i class="tv" style="left:${((i + 1) / 12) * 100}%"></i>`).join('')
+      + Array.from({ length: 7 }, (_, i) => `<i class="th" style="top:${((i + 1) / 8) * 100}%"></i>`).join('');
+    const cases = Array.from({ length: 12 }, (_, i) => `<u class="cl" style="left:${(i / 12) * 100}%;top:0">${'ABCDEFGHIJKL'[i]}</u>`).join('')
+      + Array.from({ length: 8 }, (_, i) => `<u class="cl" style="left:0;top:${(i / 8) * 100}%;margin-top:14px">${i + 1}</u>`).join('');
+    el.innerHTML = `<div class="monde"><img class="fond" src="${import.meta.env.BASE_URL}carte.svg" alt="" draggable="false" />${traits}${cases}
+      <svg class="traits" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div class="noms"></div><div class="pions"></div></div>
+      <div class="zoom"><button type="button" data-z="1" aria-label="+">+</button><button type="button" data-z="-1" aria-label="-">&minus;</button></div>`;
+    this.monde = el.querySelector('.monde'); this.svg = el.querySelector('.traits'); this.pions = el.querySelector('.pions');
+    this.noms = pays.map(p => {
+      const { x, y } = versPct(p.y, p.x), d = document.createElement('div');
+      d.className = 'nom-pays'; d.style.left = x + '%'; d.style.top = y + '%'; d.dataset.r = p.r;
+      d.innerHTML = `<span>${echapper(nomPays(p))}</span>`;
+      el.querySelector('.noms').appendChild(d);
+      return d;
+    });
+    el.querySelectorAll('.zoom button').forEach(b => {
+      b.onpointerdown = e => e.stopPropagation();
+      b.onpointerup = e => e.stopPropagation();
+      b.onclick = () => this.zoomer(+b.dataset.z > 0 ? 1.6 : 1 / 1.6);
+    });
+    this.brancher();
+    this.ro = new ResizeObserver(() => this.layout());
+    this.ro.observe(el);
+    this.layout();
+    this.centrer(30, 20, 1);
+  }
+  layout() {
+    const w = this.el.clientWidth, h = this.el.clientHeight;
+    if (!w || !h) return;
+    const s0 = Math.max(w / W, h / H);
+    this.W0 = W * s0; this.H0 = H * s0; this.vw = w; this.vh = h;
+    this.monde.style.width = this.W0 + 'px'; this.monde.style.height = this.H0 + 'px';
+    this.appliquer();
+  }
+  appliquer() {
+    const z = this.z;
+    this.tx = Math.min(0, Math.max(this.vw - this.W0 * z, this.tx));
+    this.ty = Math.min(0, Math.max(this.vh - this.H0 * z, this.ty));
+    this.monde.style.transform = `translate(${this.tx}px,${this.ty}px) scale(${z})`;
+    this.monde.style.setProperty('--inv', 1 / z);
+    const zl = Math.log2((this.W0 * z) / 256), max = zl < 3 ? 2 : zl < 4 ? 4 : zl < 5 ? 6 : 99;
+    this.noms.forEach(n => (n.hidden = +n.dataset.r > max));
+  }
+  centrer(lat, lng, z = this.z) {
+    const { x, y } = versPct(lat, lng);
+    this.z = z;
+    this.tx = this.vw / 2 - (x / 100) * this.W0 * z; this.ty = this.vh / 2 - (y / 100) * this.H0 * z;
+    this.appliquer();
+  }
+  zoomer(f, px = this.vw / 2, py = this.vh / 2) {
+    const z2 = Math.min(this.zoomMax, Math.max(1, this.z * f));
+    this.tx = px - ((px - this.tx) * z2) / this.z; this.ty = py - ((py - this.ty) * z2) / this.z;
+    this.z = z2; this.appliquer();
+  }
+  brancher() {
+    let dep = null;
+    this.el.onpointerdown = e => { dep = { x: e.clientX, y: e.clientY, tx: this.tx, ty: this.ty, bouge: false }; this.el.setPointerCapture(e.pointerId); };
+    this.el.onpointermove = e => {
+      if (!dep) return;
+      const dx = e.clientX - dep.x, dy = e.clientY - dep.y;
+      if (!dep.bouge && Math.hypot(dx, dy) < 5) return;
+      dep.bouge = true; this.tx = dep.tx + dx; this.ty = dep.ty + dy; this.appliquer();
+    };
+    this.el.onpointerup = e => {
+      const d = dep; dep = null;
+      if (!d || d.bouge || !this.onClick) return;
+      const r = this.el.getBoundingClientRect();
+      const x = ((e.clientX - r.left - this.el.clientLeft - this.tx) / (this.W0 * this.z)) * 100;
+      const y = ((e.clientY - r.top - this.el.clientTop - this.ty) / (this.H0 * this.z)) * 100;
+      if (x < 0 || x > 100 || y < 0 || y > 100) return;
+      this.onClick(depuisPct(x, y));
+    };
+    this.el.onpointercancel = () => (dep = null);
+    this.el.onwheel = e => {
+      e.preventDefault();
+      const r = this.el.getBoundingClientRect();
+      this.zoomer(e.deltaY < 0 ? 1.25 : 0.8, e.clientX - r.left, e.clientY - r.top);
+    };
+  }
+  /* pose du html à une position, en gardant sa taille constante quand on zoome */
+  ancrer(x, y, html, cls = '') {
+    const d = document.createElement('div');
+    d.className = 'ancre ' + cls; d.style.left = x + '%'; d.style.top = y + '%';
+    d.innerHTML = `<div class="inv">${html}</div>`;
+    this.pions.appendChild(d);
+    return d;
+  }
+  pion(lat, lng, html, cls = '') { const { x, y } = versPct(lat, lng); return this.ancrer(x, y, html, cls); }
+  /* piquet du joueur : disque numéroté sur un piquet */
+  piquet(lat, lng, texte, { couleur = '', etiquette = '' } = {}) {
+    return this.pion(lat, lng, `<div class="piquet"><b ${couleur ? `style="background:${couleur}"` : ''}>${texte}</b></div>${etiquette ? `<span class="etiq">${etiquette}</span>` : ''}`);
+  }
+  /* vrai lieu : cercle noir, point orange, tampon ICI */
+  vrai(lat, lng) {
+    return this.pion(lat, lng, `<div class="vrai"><i></i></div><span class="tampon-ici">${t('ici')}</span>`);
+  }
+  ligne(a, b, couleur = '#15130F') {
+    const p = versPct(a.lat, a.lng), q = versPct(b.lat, b.lng);
+    this.svg.insertAdjacentHTML('beforeend', `<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="${couleur}" stroke-linecap="round" vector-effect="non-scaling-stroke" />`);
+  }
+  distance(a, b, km) {
+    const p = versPct(a.lat, a.lng), q = versPct(b.lat, b.lng);
+    this.ancrer((p.x + q.x) / 2, (p.y + q.y) / 2, `<span class="dist">${fmt(km)} km</span>`);
+  }
+  cadrer(points, marge = 80) {
+    const ps = points.map(p => versPct(p.lat, p.lng));
+    const x0 = Math.min(...ps.map(p => p.x)), x1 = Math.max(...ps.map(p => p.x));
+    const y0 = Math.min(...ps.map(p => p.y)), y1 = Math.max(...ps.map(p => p.y));
+    const bw = ((x1 - x0) / 100) * this.W0, bh = ((y1 - y0) / 100) * this.H0;
+    const z = Math.min(5, Math.max(1, Math.min((this.vw - 2 * marge) / Math.max(bw, 1), (this.vh - 2 * marge) / Math.max(bh, 1))));
+    const c = depuisPct((x0 + x1) / 2, (y0 + y1) / 2);
+    this.centrer(c.lat, c.lng, z);
+  }
+  detruire() { this.ro.disconnect(); }
+}
+
 let carteActive = null;
-export function nettoyerCarte() { if (carteActive) { carteActive.remove(); carteActive = null; } }
-export function creerCarte(el) {
+export function nettoyerCarte() { if (carteActive) { carteActive.detruire(); carteActive = null; } }
+export function creerCarte(el, opts) {
   nettoyerCarte();
-  const c = L.map(el, { minZoom: 2, maxZoom: 8, zoomSnap: 0.25, attributionControl: false, maxBounds: [[-85, -180], [85, 180]], maxBoundsViscosity: 1 }).setView([25, 10], 2);
-  L.geoJSON(monde, { interactive: false, style: { color: '#3A3F47', weight: 0.8, fillColor: '#1F2329', fillOpacity: 1 } }).addTo(c);
-  const noms = pays.map(p => ({ r: p.r, m: L.marker([p.y, p.x], { interactive: false, keyboard: false, icon: L.divIcon({ className: 'nom-pays', html: `<span>${p.n}</span>`, iconSize: [0, 0] }) }) }));
-  const maj = () => { const z = c.getZoom(), max = z < 3 ? 2 : z < 4 ? 4 : z < 5 ? 6 : 99; noms.forEach(n => (n.r <= max ? n.m.addTo(c) : n.m.remove())); };
-  c.on('zoomend', maj); maj();
-  carteActive = c;
-  return c;
+  carteActive = new Carte(el, opts);
+  return carteActive;
 }
-export const pin = (cls, couleur) => L.divIcon({ className: '', html: `<div class="pin ${cls}" ${couleur ? `style="background:${couleur}"` : ''}></div>`, iconSize: [20, 20], iconAnchor: [10, 10] });
-export { L };
