@@ -35,7 +35,7 @@ export function calcul(o, g) {
 
 export function entete({ manche, total, fait, gauche = '', droite = '' }) {
   const barres = Array.from({ length: MANCHES }, (_, i) => `<i class="${i < fait ? 'fait' : ''}"></i>`).join('');
-  return `<div class="entete"><span class="logo">VITRINE</span>${gauche}<span class="manche">Manche ${Math.min(manche + 1, MANCHES)} / ${MANCHES}</span><div class="barres">${barres}</div>${droite}<div class="score">${fmt(total)}<small>pts</small></div></div>`;
+  return `<div class="entete"><span class="logo">STRATES</span>${gauche}<span class="manche">Manche ${Math.min(manche + 1, MANCHES)} / ${MANCHES}</span><div class="barres">${barres}</div>${droite}<div class="score">${fmt(total)}<small>pts</small></div></div>`;
 }
 
 /* ---------- carte ---------- */

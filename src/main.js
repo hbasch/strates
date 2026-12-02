@@ -11,7 +11,7 @@ let partie; // { objets, manche, total, resultats }
 function accueil() {
   nettoyerCarte();
   app.innerHTML = `<div class="accueil">
-    <div class="logo grand">VITRINE</div>
+    <div class="logo grand">STRATES</div>
     <p>Un objet de musée, une photo. Où et quand a-t-il été fabriqué ?</p>
     <button class="btn" id="solo">Partie solo →</button>
     <button class="btn second" id="salon">Salon entre amis →</button>
