@@ -27,6 +27,14 @@ export function ecranDeviner(app, o, opts) {
   </div>`;
   const img = app.querySelector('.cadre img');
   img.onload = () => app.querySelector('.chargement')?.remove();
+  img.style.cursor = 'zoom-in';
+  img.onclick = () => {
+    const fond = document.createElement('div');
+    fond.className = 'agrandi';
+    fond.innerHTML = `<img src="${o.image}" alt="" />`;
+    fond.onclick = () => fond.remove();
+    document.body.appendChild(fond);
+  };
   const curseur = document.getElementById('curseur'), lbl = document.getElementById('annee'), bouton = document.getElementById('valider');
   const maj = () => (lbl.textContent = annee(+curseur.value));
   curseur.oninput = maj; maj();

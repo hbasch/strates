@@ -10,6 +10,16 @@ export const COULEURS = ['#FF9A4D', '#4DB6FF', '#7BE08A', '#FF6B8A', '#C58BFF', 
 export const fmt = n => Math.round(n).toLocaleString('fr-FR').replace(/[  ]/g, ' ');
 export const annee = y => (y < 0 ? `${-y} av. J.-C.` : `${y}`);
 export const plage = o => (o.annee_debut === o.annee_fin ? annee(o.annee_debut) : `${annee(o.annee_debut)} à ${annee(o.annee_fin)}`);
+/* tire n objets pas encore vus (mémoire dans le navigateur), repart de zéro quand il n'en reste plus assez */
+export function tirerNouveaux(tab, n) {
+  let vus = [];
+  try { vus = JSON.parse(localStorage.getItem('vus') || '[]'); } catch {}
+  let dispo = tab.filter(o => !vus.includes(o.id));
+  if (dispo.length < n) { vus = []; dispo = tab; }
+  const choix = tirer(dispo, n);
+  try { localStorage.setItem('vus', JSON.stringify([...vus, ...choix.map(o => o.id)])); } catch {}
+  return choix;
+}
 export const tirer = (tab, n) => [...tab].sort(() => Math.random() - 0.5).slice(0, n);
 
 export function distanceKm(a, b) {

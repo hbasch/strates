@@ -1,6 +1,6 @@
 import 'leaflet/dist/leaflet.css';
 import './style.css';
-import { objets, MANCHES, fmt, annee, plage, tirer, entete, calcul, creerCarte, nettoyerCarte, pin, L } from './outils.js';
+import { objets, MANCHES, fmt, annee, plage, tirerNouveaux, entete, calcul, creerCarte, nettoyerCarte, pin, L } from './outils.js';
 import { ecranDeviner } from './jeu.js';
 import { ecranSalonAccueil } from './multi.js';
 import { supabaseDispo } from './supa.js';
@@ -30,7 +30,7 @@ function enteteSolo() {
   return entete({ manche: partie.manche, total: partie.total, fait: partie.resultats.length });
 }
 function nouvellePartie() {
-  partie = { objets: tirer(objets, MANCHES), manche: 0, total: 0, resultats: [] };
+  partie = { objets: tirerNouveaux(objets, MANCHES), manche: 0, total: 0, resultats: [] };
   ecranManche();
 }
 function ecranManche() {
