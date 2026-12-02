@@ -1,6 +1,7 @@
 import L from 'leaflet';
 import monde from './monde.json';
 import objets from './objets.json';
+import pays from './pays.json';
 
 export { objets };
 export const MANCHES = 5;
@@ -45,6 +46,9 @@ export function creerCarte(el) {
   nettoyerCarte();
   const c = L.map(el, { minZoom: 2, maxZoom: 8, zoomSnap: 0.25, attributionControl: false, maxBounds: [[-85, -180], [85, 180]], maxBoundsViscosity: 1 }).setView([25, 10], 2);
   L.geoJSON(monde, { interactive: false, style: { color: '#3A3F47', weight: 0.8, fillColor: '#1F2329', fillOpacity: 1 } }).addTo(c);
+  const noms = pays.map(p => ({ r: p.r, m: L.marker([p.y, p.x], { interactive: false, keyboard: false, icon: L.divIcon({ className: 'nom-pays', html: `<span>${p.n}</span>`, iconSize: [0, 0] }) }) }));
+  const maj = () => { const z = c.getZoom(), max = z < 3 ? 2 : z < 4 ? 4 : z < 5 ? 6 : 99; noms.forEach(n => (n.r <= max ? n.m.addTo(c) : n.m.remove())); };
+  c.on('zoomend', maj); maj();
   carteActive = c;
   return c;
 }

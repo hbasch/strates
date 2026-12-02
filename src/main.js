@@ -58,7 +58,7 @@ function ecranRevelation(o, r) {
       </div>
       <div class="fiche">
         <img src="${o.image}" alt="" />
-        <div><h2>${o.titre}</h2><p>${o.culture}<br>${plage(o)}<br>Ta réponse : ${annee(r.annee)}<br>${o.musee}</p><a href="${o.lien}" target="_blank" rel="noopener">Voir au musée ↗</a></div>
+        <div><h2>${o.titre}</h2><p>${o.culture}<br>${o.pays}<br>${plage(o)}<br>Ta réponse : ${annee(r.annee)}<br>${o.musee}</p><a href="${o.lien}" target="_blank" rel="noopener">Voir au musée ↗</a></div>
       </div>
       <div class="espace"></div>
       <button class="btn" id="suite">${derniere ? 'Voir mon score →' : 'Manche suivante →'}</button>

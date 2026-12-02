@@ -115,3 +115,5 @@ input[type=range] { width: 100%; accent-color: var(--accent); height: 22px; curs
 .liste { display: grid; gap: 6px; width: 100%; max-height: 52vh; overflow-y: auto; align-content: start; min-height: 120px; }
 .liste .rang { background: var(--carte); }
 .champ { height: 52px; border-radius: 14px; border: 1px solid var(--trait); background: var(--carte); color: var(--texte); font: 500 17px "Space Grotesk"; padding: 0 16px; width: 320px; text-align: center; }
+
+.nom-pays span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; pointer-events: none; font: 600 10px "Space Grotesk"; letter-spacing: .06em; text-transform: uppercase; color: #8A919B; text-shadow: 0 0 3px #1F2329, 0 0 3px #1F2329; }
