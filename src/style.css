@@ -106,3 +106,12 @@ input[type=range] { width: 100%; accent-color: var(--accent); height: 22px; curs
 .classement.large { width: 420px; }
 .classement.large .rang { background: var(--carte); font-size: 17px; padding: 14px 16px; }
 .attente-hote { text-align: center; color: var(--texte2); height: 58px; line-height: 58px; }
+
+/* classement */
+.accueil.large { width: 460px; }
+.onglets { display: flex; gap: 6px; background: var(--carte); padding: 4px; border-radius: 14px; width: 100%; }
+.onglets button { flex: 1; height: 40px; border: 0; border-radius: 10px; background: none; color: var(--texte2); font: 600 14px "Space Grotesk"; cursor: pointer; }
+.onglets button.actif { background: var(--accent); color: var(--sur-accent); }
+.liste { display: grid; gap: 6px; width: 100%; max-height: 52vh; overflow-y: auto; align-content: start; min-height: 120px; }
+.liste .rang { background: var(--carte); }
+.champ { height: 52px; border-radius: 14px; border: 1px solid var(--trait); background: var(--carte); color: var(--texte); font: 500 17px "Space Grotesk"; padding: 0 16px; width: 320px; text-align: center; }

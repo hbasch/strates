@@ -1,9 +1,7 @@
-import { createClient } from '@supabase/supabase-js';
+import { getClient, supabaseDispo } from './supa.js';
 import { objets, MANCHES, COULEURS, fmt, annee, plage, tirer, entete, calcul, creerCarte, nettoyerCarte, pin, L } from './outils.js';
 import { ecranDeviner } from './jeu.js';
 
-const URL = import.meta.env.VITE_SUPABASE_URL;
-const CLE = import.meta.env.VITE_SUPABASE_ANON_KEY;
 const DUREE = Number(import.meta.env.VITE_DUREE_MANCHE) || 60000; // chrono par manche
 const MAX_JOUEURS = 8;
 const LETTRES = 'ABCDEFGHJKLMNPQRSTUVWXYZ'; // sans I ni O (pas de confusion avec 1 et 0)
@@ -25,7 +23,7 @@ export function ecranSalonAccueil(appEl, retour) {
   app = appEl; retourAccueil = retour;
   quitter();
   nettoyerCarte();
-  if (!URL || !CLE) {
+  if (!supabaseDispo()) {
     app.innerHTML = `<div class="accueil">
       <div class="logo grand">SALON</div>
       <p>Le salon a besoin de Supabase. Il manque les clés dans le fichier <b>.env</b> (voir <b>.env.example</b>).</p>
@@ -33,7 +31,7 @@ export function ecranSalonAccueil(appEl, retour) {
     document.getElementById('retour').onclick = retour;
     return;
   }
-  sb ??= createClient(URL, CLE, { realtime: { params: { eventsPerSecond: 10 } } });
+  sb ??= getClient();
   const pseudo = localStorage.getItem('pseudo') || '';
   app.innerHTML = `<div class="accueil">
     <div class="logo grand">SALON</div>

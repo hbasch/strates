@@ -3,6 +3,8 @@ import './style.css';
 import { objets, MANCHES, fmt, annee, plage, tirer, entete, calcul, creerCarte, nettoyerCarte, pin, L } from './outils.js';
 import { ecranDeviner } from './jeu.js';
 import { ecranSalonAccueil } from './multi.js';
+import { supabaseDispo } from './supa.js';
+import { publierScore, ecranClassement } from './classement.js';
 
 const app = document.getElementById('app');
 let partie; // { objets, manche, total, resultats }
@@ -15,9 +17,12 @@ function accueil() {
     <p>Un objet de musée, une photo. Où et quand a-t-il été fabriqué ?</p>
     <button class="btn" id="solo">Partie solo →</button>
     <button class="btn second" id="salon">Salon entre amis →</button>
+    ${supabaseDispo() ? '<button class="btn second" id="classement">Classement du jour →</button>' : ''}
   </div>`;
   document.getElementById('solo').onclick = nouvellePartie;
   document.getElementById('salon').onclick = () => ecranSalonAccueil(app, accueil);
+  const bc = document.getElementById('classement');
+  if (bc) bc.onclick = () => ecranClassement(app, { retour: accueil });
 }
 
 /* ---------- solo ---------- */
@@ -73,15 +78,31 @@ function ecranRevelation(o, r) {
 function ecranFin() {
   nettoyerCarte();
   const lignes = partie.objets.map((o, i) => `<div><span>${i + 1}. ${o.titre}</span><b>${fmt(partie.resultats[i].pts)}</b></div>`).join('');
+  const peutPublier = supabaseDispo();
   app.innerHTML = `${enteteSolo()}
   <div class="corps"><div class="fin">
     <div class="manche">Partie terminée</div>
     <div class="gros">${fmt(partie.total)}</div>
     <div class="manche">sur 50 000</div>
     <div class="recap">${lignes}</div>
-    <button class="btn" id="rejouer">Rejouer →</button>
+    ${peutPublier ? '<input id="pseudo" class="champ" maxlength="14" placeholder="Ton pseudo" />' : ''}
+    <button class="btn" id="principal">${peutPublier ? 'Publier mon score →' : 'Rejouer →'}</button>
+    ${peutPublier ? '<button class="lien" id="rejouer">Rejouer sans publier</button><div class="erreur" id="erreur"></div>' : ''}
   </div></div>`;
+  if (!peutPublier) { document.getElementById('principal').onclick = accueil; return; }
+  const champ = document.getElementById('pseudo');
+  champ.value = localStorage.getItem('pseudo') || '';
   document.getElementById('rejouer').onclick = accueil;
+  const bouton = document.getElementById('principal');
+  bouton.onclick = async () => {
+    const pseudo = champ.value.trim();
+    if (!pseudo) { document.getElementById('erreur').textContent = 'Choisis un pseudo.'; return; }
+    localStorage.setItem('pseudo', pseudo);
+    bouton.disabled = true; bouton.textContent = 'Envoi…';
+    const id = await publierScore(pseudo, partie.total);
+    if (id === null) { bouton.disabled = false; bouton.textContent = 'Publier mon score →'; document.getElementById('erreur').textContent = 'Envoi impossible, réessaie.'; return; }
+    ecranClassement(app, { surligner: id, bouton: 'Rejouer →', retour: accueil });
+  };
 }
 
 accueil();
