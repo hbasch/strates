@@ -6,7 +6,7 @@ import { supabaseDispo } from './supa.js';
 
 export { objets };
 export const MANCHES = 5;
-export const COULEURS = ['#A8482A', '#C9962B', '#3F6F8C', '#5E7F4A', '#7A4E7E', '#2E8B8B', '#B86A8A', '#26221C'];
+export const COULEURS = ['#2B7A68', '#C9962B', '#3F6F8C', '#B4532A', '#7A4E7E', '#5E7F4A', '#B86A8A', '#232019'];
 
 export const echapper = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const fmt = n => Math.round(n).toLocaleString('fr-FR').replace(/[  ]/g, ' ');
@@ -257,7 +257,7 @@ export class Carte {
   vrai(lat, lng) {
     return this.pion(lat, lng, `<div class="vrai"><i></i></div><span class="tampon-ici">${t('ici')}</span>`);
   }
-  ligne(a, b, couleur = '#26221C') {
+  ligne(a, b, couleur = '#232019') {
     const p = versPct(a.lat, a.lng), q = versPct(b.lat, b.lng);
     this.svg.insertAdjacentHTML('beforeend', `<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="${couleur}" stroke-linecap="round" vector-effect="non-scaling-stroke" />`);
   }
