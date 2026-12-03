@@ -102,7 +102,7 @@ a { color: inherit; }
 .traits { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .noms, .pions { position: absolute; inset: 0; pointer-events: none; }
 .nom-pays { position: absolute; width: 0; height: 0; }
-.nom-pays span { position: absolute; transform: translate(-50%, -50%) scale(var(--inv, 1)); white-space: nowrap; font: italic 400 13px var(--silk); letter-spacing: .01em; color: #1F1A14; padding: 0 2px; text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff, 0 0 5px #fff; }
+.nom-pays span { position: absolute; transform: translate(-50%, -50%) scale(var(--inv, 1)); white-space: nowrap; font: 600 12px var(--mono); letter-spacing: .01em; color: #14110C; background: rgba(246, 241, 230, .88); border-radius: 2px; padding: 1px 5px; box-shadow: 0 0 0 1px rgba(35, 32, 25, .12); }
 .ancre { position: absolute; width: 0; height: 0; }
 .ancre .inv { position: absolute; left: 0; top: 0; transform: scale(var(--inv, 1)); transform-origin: 0 0; }
 .piquet { position: absolute; left: -15px; top: -44px; width: 30px; height: 44px; }
