@@ -39,7 +39,7 @@ export function ecranClassement(app, opts) {
     const liste = document.getElementById('liste');
     if (!liste) return;
     if (error) { liste.innerHTML = `<p>${t('impossible_charger')}</p>`; return; }
-    if (!data.length) { liste.innerHTML = `<p>${t('aucun_score')}</p>`; return; }
+    if (!data.length) { liste.innerHTML = `<p>${t(onglet === 'jour' ? 'aucun_score_jour' : 'aucun_score')}</p><button class="btn" data-nav="solo">${t('jouer_publier')}</button>`; return; }
     const max = Math.max(50000, data[0].score);
     liste.innerHTML = data.map((r, i) => `<div class="rang-ligne ${r.id === opts.surligner ? 'moi' : ''}"><span class="n">${i + 1}</span><span class="nom-j">${echapper(r.pseudo)}${r.id === opts.surligner ? ' (' + t('toi') + ')' : ''}</span><div class="barre-s"><i class="h" style="width:${(r.score / max) * 100}%"></i></div><b>${fmt(r.score)}</b></div>`).join('');
     const moi = data.findIndex(r => r.id === opts.surligner);

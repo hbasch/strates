@@ -202,6 +202,7 @@ a { color: inherit; }
 .rang-ligne.moi, .joueur.moi { background: #D8EAE3; border-color: var(--orange); }
 .pt { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; }
 .liste p { color: var(--gris); font-size: 13px; }
+.liste .btn { align-self: flex-start; margin-top: 8px; padding: 0 28px; }
 
 /* salon */
 .f-salon { width: 680px; max-height: 100%; }
