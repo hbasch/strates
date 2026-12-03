@@ -257,7 +257,7 @@ a { color: inherit; }
 .texte-regles p { line-height: 1.6; margin-bottom: 10px; font-size: 14px; }
 
 /* ---------- mobile ---------- */
-@media (max-width: 800px) {
+@media (max-width: 1100px), (max-height: 620px) {
   body { overflow: auto; font-size: 14px; }
   #app { height: auto; min-height: 100vh; min-width: 0; }
   .menu { height: auto; flex-wrap: wrap; padding: 8px 12px; gap: 6px 12px; }
