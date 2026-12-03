@@ -46,7 +46,7 @@ const DICT = {
     regles_txt: `<p><b>But.</b> Un objet de musée, une photo : devine où et quand il a été fabriqué.</p>
       <p><b>Où ?</b> Clique sur la carte pour planter ton piquet (molette pour zoomer, glisser pour déplacer).</p>
       <p><b>Quand ?</b> Clique ou glisse dans la coupe de terrain pour choisir l'année. Flèches du clavier : ±10 ans (Maj : ±100).</p>
-      <p><b>Score.</b> Lieu : 5000 moins la distance en km divisée par 2. Époque : 5000 si l'année est dans la fourchette de l'objet, sinon 5000 moins 5 points par année d'écart. Maximum 10 000 par manche, 50 000 par partie.</p>`
+      <p><b>Score.</b> Lieu et époque valent chacun 5000 points maximum, et les points chutent vite quand tu t'éloignes : à 500 km tu gardes environ 3 600 points, à 1 500 km environ 1 800, à 5 000 km presque rien. Même principe pour l'époque : environ 2 600 points à 100 ans d'écart, 180 à 500 ans. L'époque est parfaite (5000) si l'année est dans la fourchette de l'objet. Maximum 10 000 par manche, 50 000 par partie.</p>`
   },
   en: {
     'menu.jouer': 'Play', 'menu.salon': 'Multiplayer', 'menu.classement': 'Ranking', 'menu.regles': 'Rules',
@@ -85,7 +85,7 @@ const DICT = {
     regles_txt: `<p><b>Goal.</b> A museum object, a photo: guess where and when it was made.</p>
       <p><b>Where?</b> Click the map to plant your stake (mouse wheel to zoom, drag to move).</p>
       <p><b>When?</b> Click or drag in the cross-section to pick the year. Keyboard arrows: ±10 years (Shift: ±100).</p>
-      <p><b>Score.</b> Place: 5000 minus the distance in km divided by 2. Period: 5000 if the year falls within the object's range, otherwise 5000 minus 5 points per year off. Maximum 10,000 per round, 50,000 per game.</p>`
+      <p><b>Score.</b> Place and period are worth up to 5000 points each, and points drop fast the further you are: about 3,600 left at 500 km, about 1,800 at 1,500 km, almost nothing at 5,000 km. Same for the period: about 2,600 points at 100 years off, 180 at 500 years. The period is perfect (5000) if the year falls within the object's range. Maximum 10,000 per round, 50,000 per game.</p>`
   }
 };
 

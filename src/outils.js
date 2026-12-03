@@ -36,8 +36,10 @@ export function ecartAnnees(y, o) {
   if (y > o.annee_fin) return y - o.annee_fin;
   return 0;
 }
-export const pointsLieu = km => Math.max(0, 5000 - km / 2);
-export const pointsEpoque = ec => Math.max(0, 5000 - ec * 5);
+/* score dégressif (comme GeoGuessr) : 5000 si exact, et ça chute vite quand on s'éloigne */
+export const ECHELLE_KM = 1500, ECHELLE_ANS = 150;
+export const pointsLieu = km => Math.round(5000 * Math.exp(-km / ECHELLE_KM));
+export const pointsEpoque = ec => Math.round(5000 * Math.exp(-ec / ECHELLE_ANS));
 
 /* Calcule le résultat d'une réponse g = { lat, lng, annee } (lat null = pas d'épingle) */
 export function calcul(o, g) {

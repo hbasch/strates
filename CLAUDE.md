@@ -19,8 +19,8 @@ Inspiré d'anthropeum.com, pas une copie : nom, textes, look et données sont à
 Une partie = 5 manches. Un seul bouton visible à la fois.
 
 ## Score
-- Lieu : 5000 - (distance km / 2), minimum 0.
-- Époque : 5000 si l'année est dans la fourchette de l'objet, sinon 5000 - (écart en années x 5), minimum 0.
+- Lieu : 5000 x exp(-distance km / 1500) (dégressif, comme GeoGuessr ; changé à la demande des joueurs : l'ancien linéaire donnait ~7 000 points même très loin).
+- Époque : 5000 si l'année est dans la fourchette de l'objet, sinon 5000 x exp(-écart en années / 150).
 - Maximum 50 000 par partie.
 
 ## Modes
