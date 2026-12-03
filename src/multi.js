@@ -1,5 +1,5 @@
 import { getClient, supabaseDispo } from './supa.js';
-import { objets, COULEURS, fmt, plage, tirerNouveaux, barre, statut, fenetre, photo, calcul, creerCarte, nettoyerCarte, echapper, regle } from './outils.js';
+import { boutonCote, objets, COULEURS, fmt, plage, tirerNouveaux, barre, statut, fenetre, photo, calcul, creerCarte, nettoyerCarte, echapper, regle } from './outils.js';
 import { ecranDeviner } from './jeu.js';
 import { t, tr } from './i18n.js';
 
@@ -220,6 +220,7 @@ function ecranRevelation() {
       <div class="joueurs">${lignes}</div>
       ${regle(o, moi.annee)}
       <p class="texte">${plage(o)}<br>${echapper(o.musee)} · <a href="${o.lien}" target="_blank" rel="noopener">${t('voir_musee')}</a></p>
+      ${boutonCote(o)}
       <div class="espace"></div>
       <div class="tampon" style="right:26px;bottom:92px;transform:rotate(-8deg)"><b>+${fmt(moi.pts)}</b><small>${t('ta_manche').toUpperCase()}</small></div>
       ${s.hote

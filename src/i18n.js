@@ -3,7 +3,10 @@ import objetsEn from './objets.en.json';
 /* Textes de l'interface en français (par défaut) et en anglais. Choix gardé dans le navigateur. */
 const DICT = {
   fr: {
-    'menu.jouer': 'Jouer', 'menu.salon': 'Multijoueur', 'menu.classement': 'Classement', 'menu.regles': 'Règles',
+    'menu.jouer': 'Jouer', 'menu.salon': 'Multijoueur', 'menu.classement': 'Classement', 'menu.regles': 'Règles', 'menu.selection': 'Ma sélection',
+    cote_non: 'Mettre de côté', cote_oui: 'Mis de côté (retirer)', retirer: 'Retirer', selection_titre: 'SELECTION.LST',
+    selection_note: 'Les images mises de côté sont gardées dans ce navigateur seulement : elles disparaissent si tu vides les données du site.',
+    selection_vide: 'Aucune image mise de côté. Pendant une partie, clique sur « Mettre de côté » sous la photo.',
     pts: 'PTS', manche_n: 'manche {n}/{nb}', av_jc: '{n} av. J.-C.', a: 'à',
     'couche.contemp': 'Contemp.', 'couche.moderne': 'Moderne', 'couche.moyen': 'Moyen Âge', 'couche.haut': 'Haut Moy. Âge',
     'couche.antique': 'Antiquité', 'couche.fer': 'Âge du fer', 'couche.bronze': 'Âge du bronze',
@@ -49,7 +52,10 @@ const DICT = {
       <p><b>Score.</b> Lieu et époque valent chacun 5000 points maximum, et les points chutent vite quand tu t'éloignes : à 500 km tu gardes environ 3 600 points, à 1 500 km environ 1 800, à 5 000 km presque rien. Même principe pour l'époque : environ 2 600 points à 100 ans d'écart, 180 à 500 ans. L'époque est parfaite (5000) si l'année est dans la fourchette de l'objet. Maximum 10 000 par manche, 50 000 par partie.</p>`
   },
   en: {
-    'menu.jouer': 'Play', 'menu.salon': 'Multiplayer', 'menu.classement': 'Ranking', 'menu.regles': 'Rules',
+    'menu.jouer': 'Play', 'menu.salon': 'Multiplayer', 'menu.classement': 'Ranking', 'menu.regles': 'Rules', 'menu.selection': 'My picks',
+    cote_non: 'Save for later', cote_oui: 'Saved (remove)', retirer: 'Remove', selection_titre: 'PICKS.LST',
+    selection_note: 'Saved images are kept in this browser only: they disappear if you clear the site data.',
+    selection_vide: 'No saved image yet. During a game, click “Save for later” under the photo.',
     pts: 'PTS', manche_n: 'round {n}/{nb}', av_jc: '{n} BC', a: 'to',
     'couche.contemp': 'Contemp.', 'couche.moderne': 'Modern', 'couche.moyen': 'Middle Ages', 'couche.haut': 'Early Mid. Ages',
     'couche.antique': 'Antiquity', 'couche.fer': 'Iron Age', 'couche.bronze': 'Bronze Age',

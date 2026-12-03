@@ -54,6 +54,17 @@ export function fenetre(titre, contenu, { cls = '', id = '' } = {}) {
   return `<section class="fen ${cls}" ${id ? `id="${id}"` : ''}><header class="fen-titre"><i class="case"></i><b class="raies"></b><span>${titre}</span><b class="raies"></b></header><div class="fen-corps">${contenu}</div></section>`;
 }
 
+/* images mises de côté : liste d'identifiants gardée dans le navigateur seulement (localStorage) */
+export const lireCotes = () => { try { return JSON.parse(localStorage.getItem('cotes') || '[]'); } catch { return []; } };
+export const estCote = id => lireCotes().includes(id);
+export function basculerCote(id) {
+  const l = lireCotes(), i = l.indexOf(id);
+  if (i >= 0) l.splice(i, 1); else l.push(id);
+  try { localStorage.setItem('cotes', JSON.stringify(l)); } catch {}
+  return i < 0; // true = maintenant mis de côté
+}
+export const boutonCote = o => `<button type="button" class="cote ${estCote(o.id) ? 'oui' : ''}" data-cote="${echapper(o.id)}">${t(estCote(o.id) ? 'cote_oui' : 'cote_non')}</button>`;
+
 /* photo en noir et blanc tramé */
 export const photo = (src, cls = '') => `<div class="photo ${cls}"><img src="${src}" alt="" draggable="false" /></div>`;
 
@@ -64,6 +75,7 @@ export function barre({ gauche = '', droite = '' } = {}) {
     <a data-nav="solo">${t('menu.jouer')}</a>
     <a data-nav="salon">${t('menu.salon')}</a>
     ${supabaseDispo() ? `<a data-nav="classement">${t('menu.classement')}</a>` : ''}
+    <a data-nav="selection">${t('menu.selection')}</a>
     <a data-nav="regles">${t('menu.regles')}</a>${gauche}
   </nav><div class="menu-d">${droite}<button class="langue" data-nav="langue" title="Langue / Language">${getLang() === 'fr' ? 'EN' : 'FR'}</button></div></header>`;
 }

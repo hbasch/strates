@@ -189,6 +189,19 @@ a { color: inherit; }
 .grille-partage { display: grid; grid-template-columns: repeat(2, 28px); gap: 5px; justify-content: center; margin: 6px 0; }
 .cr { width: 28px; height: 28px; border: 1px solid var(--encre); display: block; border-radius: 2px; }
 
+/* images mises de côté */
+.cote { align-self: flex-start; margin-top: 10px; background: transparent; border: 1px solid var(--filet); border-radius: 3px; padding: 5px 12px; font: 600 12px var(--mono); color: var(--encre); cursor: pointer; flex: none; }
+.cote:hover { border-color: var(--encre); }
+.cote.oui { background: #D8EAE3; border-color: var(--orange); color: #1F5E4F; }
+.f-selection { width: 760px; max-width: 100%; max-height: 100%; align-self: flex-start; }
+.f-selection .fen-corps { gap: 12px; overflow: auto; }
+.sel-liste { display: flex; flex-direction: column; }
+.sel-ligne { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--filet); }
+.sel-ligne .photo.mini { width: 72px; height: 72px; }
+.sel-ligne .cote { align-self: center; margin-top: 0; }
+.sel-ligne .mt small { display: block; margin-top: 2px; }
+.sel-ligne a { color: var(--orange); font-weight: 600; }
+
 /* classement */
 .classement .f-rang { width: 340px; flex: none; align-self: flex-start; min-height: 330px; }
 .classement .f-liste { flex: 1; }

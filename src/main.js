@@ -5,7 +5,7 @@ import '@fontsource/inter/600.css';
 import '@fontsource/space-mono/400.css';
 import '@fontsource/space-mono/700.css';
 import './style.css';
-import { objets, MANCHES, COULEURS, fmt, annee, plage, tirerNouveaux, barre, statut, fenetre, photo, calcul, creerCarte, nettoyerCarte, echapper, COUCHES, regle } from './outils.js';
+import { boutonCote, basculerCote, lireCotes, objets, MANCHES, COULEURS, fmt, annee, plage, tirerNouveaux, barre, statut, fenetre, photo, calcul, creerCarte, nettoyerCarte, echapper, COUCHES, regle } from './outils.js';
 import { ecranDeviner } from './jeu.js';
 import { ecranSalonAccueil, quitterSalon } from './multi.js';
 import { supabaseDispo } from './supa.js';
@@ -42,6 +42,20 @@ function accueil() {
   document.getElementById('solo').onclick = nouvellePartie;
 }
 
+/* ---------- ma sélection : images mises de côté ---------- */
+function ecranSelection() {
+  nettoyerCarte();
+  const ids = lireCotes(), liste = objets.filter(o => ids.includes(o.id));
+  const lignes = liste.map(o => {
+    const x = tr(o);
+    return `<div class="sel-ligne">${photo(o.image, 'mini')}<div class="mt"><b>${x.titre}</b><small class="gris">${x.culture} · ${x.pays}, ${plage(o)}</small><small>${echapper(o.musee)} · <a href="${o.lien}" target="_blank" rel="noopener">${t('voir_musee')}</a></small></div><button type="button" class="cote oui" data-cote="${echapper(o.id)}">${t('retirer')}</button></div>`;
+  }).join('');
+  app.innerHTML = `${barre({})}
+  <main class="scene centre-scene selection">
+    ${fenetre(t('selection_titre'), `<p class="gris petit">${t('selection_note')}</p>${liste.length ? `<div class="sel-liste">${lignes}</div>` : `<p class="gris">${t('selection_vide')}</p><button class="btn" data-nav="solo">${t('jouer_publier')}</button>`}`, { cls: 'f-selection' })}
+  </main>`;
+}
+
 /* ---------- règles ---------- */
 function regles() {
   const m = document.createElement('div');
@@ -51,6 +65,15 @@ function regles() {
   document.body.appendChild(m);
   document.getElementById('fermer-regles').onclick = () => m.remove();
 }
+
+/* bouton « mettre de côté » (images gardées dans le navigateur) */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-cote]');
+  if (!b) return;
+  const on = basculerCote(b.dataset.cote);
+  if (b.closest('.selection')) { (rafraichir ?? accueil)(); return; } // dans la liste : on retire, donc on redessine
+  b.classList.toggle('oui', on); b.textContent = t(on ? 'cote_oui' : 'cote_non');
+});
 
 /* navigation de la barre de menu */
 document.addEventListener('click', e => {
@@ -62,6 +85,7 @@ document.addEventListener('click', e => {
   quitterSalon();
   if (n === 'accueil') ecran(accueil);
   else if (n === 'solo') nouvellePartie();
+  else if (n === 'selection') ecran(ecranSelection);
   else if (n === 'salon') ecran(() => ecranSalonAccueil(app, () => ecran(accueil)));
   else if (n === 'classement') ecran(() => ecranClassement(app, { retour: () => ecran(accueil) }));
 });
@@ -99,6 +123,7 @@ function ecranRevelation(o, r) {
       <div class="ligne-pts"><span>${t('epoque')} · ${r.ecart === 0 ? t('dans_fourchette') : t('ans_ecart', { n: fmt(r.ecart) })}</span><i></i><b>${fmt(r.ptsEpoque)}</b></div>
       ${regle(o, r.annee)}
       <p class="texte">${plage(o)}<br>${echapper(o.musee)} · <a href="${o.lien}" target="_blank" rel="noopener">${t('voir_musee')}</a></p>
+      ${boutonCote(o)}
       <div class="espace"></div>
       <div class="tampon" style="right:26px;bottom:92px;transform:rotate(-8deg)"><b>+${fmt(r.pts)}</b><small>${t('sur_10000')}</small></div>
       <button class="btn" id="suite">${derniere ? t('voir_score') : t('manche_suivante')}</button>`, { cls: 'f-fiche' })}

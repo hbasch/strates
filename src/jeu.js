@@ -1,4 +1,4 @@
-import { annee, creerCarte, fenetre, photo, coupeHtml, anneeVersPos, posVersAnnee, carre } from './outils.js';
+import { boutonCote, annee, creerCarte, fenetre, photo, coupeHtml, anneeVersPos, posVersAnnee, carre } from './outils.js';
 import { t, tr } from './i18n.js';
 
 /*
@@ -16,7 +16,8 @@ export function ecranDeviner(app, o, opts) {
       <div class="ligne-haut"><b class="petit-titre">${t('planche')} ${n}</b></div>
       <div class="photo-zone" id="photo-zone"><span class="chargement">${t('chargement_photo')}</span>${photo(o.image, 'grande')}</div>
       <div class="matiere"><span>${t('materiau')}</span><b>${x.materiau}</b></div>
-      <p class="aide">${t('aide_photo')}</p>`, { cls: 'f-objet' })}
+      <p class="aide">${t('aide_photo')}</p>
+      ${boutonCote(o)}`, { cls: 'f-objet' })}
     ${fenetre('CARTE.MAP', `
       <div class="ligne-haut"><b class="gros-titre">${t('ou')}</b><span>${t('piquet_carre')} <b id="carre">&ndash;</b></span></div>
       <div class="carte" id="carte"></div>
