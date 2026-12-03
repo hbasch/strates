@@ -30,6 +30,7 @@ const DICT = {
     classement_titre: 'CLASSEMENT.LST', aujourdhui: 'Aujourd\'hui', tous_temps: 'Tous les temps', chargement: 'Chargement…',
     impossible_charger: 'Impossible de charger le classement.', aucun_score: 'Aucun score pour l\'instant. Sois le premier !',
     aucun_score_jour: "Personne n'a encore publié de score aujourd'hui. Joue une partie, puis publie ton score à la fin.", jouer_publier: 'Jouer une partie',
+    publier_invite: 'Pour apparaître au classement, choisis un pseudo et publie ton score :',
     ton_rang: 'ton rang', classement_note: 'Les scores du jour repartent à zéro à minuit (UTC). Top 50.', retour: 'Retour', toi: 'toi',
     /* salon */
     salon_titre: 'SALON.EXE', salon_besoin: 'Le salon a besoin de Supabase. Il manque les clés dans le fichier .env (voir .env.example).',
@@ -70,6 +71,7 @@ const DICT = {
     classement_titre: 'RANKING.LST', aujourdhui: 'Today', tous_temps: 'All time', chargement: 'Loading…',
     impossible_charger: 'Could not load the ranking.', aucun_score: 'No score yet. Be the first!',
     aucun_score_jour: 'Nobody has posted a score today yet. Play a game, then post your score at the end.', jouer_publier: 'Play a game',
+    publier_invite: 'To appear on the leaderboard, pick a nickname and post your score:',
     ton_rang: 'your rank', classement_note: 'Daily scores reset at midnight (UTC). Top 50.', retour: 'Back', toi: 'you',
     salon_titre: 'LOBBY.EXE', salon_besoin: 'The lobby needs Supabase. The keys are missing from the .env file (see .env.example).',
     salon_accueil_txt: '2 to 8 players, same objects for everyone, timer per round.', creer_salon: 'Create a lobby', ou_mot: 'or', code: 'CODE', rejoindre: 'Join',

@@ -142,8 +142,8 @@ function ecranFin() {
       <b class="petit-titre centre">STRATES</b>
       <div class="grille-partage">${grille}</div>
       <p class="gris centre petit">${t('partager_sous')}</p>
-      <button class="btn" id="copier">${t('copier_resultat')}</button>
-      ${peutPublier ? `<input id="pseudo" class="champ" maxlength="14" placeholder="${t('pseudo')}" /><button class="btn second" id="publier">${t('publier')}</button><div class="erreur" id="erreur"></div>` : ''}
+      ${peutPublier ? `<p class="invite-publier">${t('publier_invite')}</p><input id="pseudo" class="champ" maxlength="14" placeholder="${t('pseudo')}" /><button class="btn" id="publier">${t('publier')}</button><div class="erreur" id="erreur"></div>` : ''}
+      <button class="btn ${peutPublier ? 'second' : ''}" id="copier">${t('copier_resultat')}</button>
       <button class="btn second" id="rejouer">${t('rejouer')}</button>`, { cls: 'f-partage' })}
   </main>`;
   document.getElementById('rejouer').onclick = nouvellePartie;
