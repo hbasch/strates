@@ -10,6 +10,7 @@ const DICT = {
     /* manche */
     planche: 'PLANCHE', chargement_photo: 'chargement de la photo…', photo_erreur: 'photo introuvable', materiau: 'matériau',
     aide_photo: 'Clique sur la photo pour l\'agrandir.',
+    noms_en: 'Noms de l\'époque : {n}',
     ou: 'OÙ ?', quand: 'QUAND ?', piquet_carre: 'piquet en carré', aide_carte: 'Clique sur la carte pour planter ton piquet. Molette ou boutons pour zoomer.',
     valider: 'Valider', ici: 'ICI', ton_piquet: 'TON PIQUET',
     /* révélation */
@@ -52,6 +53,7 @@ const DICT = {
     'couche.antique': 'Antiquity', 'couche.fer': 'Iron Age', 'couche.bronze': 'Bronze Age',
     planche: 'PLATE', chargement_photo: 'loading photo…', photo_erreur: 'photo not found', materiau: 'material',
     aide_photo: 'Click the photo to enlarge it.',
+    noms_en: 'Place names in: {n}',
     ou: 'WHERE?', quand: 'WHEN?', piquet_carre: 'stake in square', aide_carte: 'Click the map to plant your stake. Mouse wheel or buttons to zoom.',
     valider: 'Confirm', ici: 'HERE', ton_piquet: 'YOUR STAKE',
     resultat: 'result', lieu: 'Place', epoque: 'Period', ta_reponse: 'your answer', voir_musee: 'View at the museum', sur_10000: 'OUT OF 10000',

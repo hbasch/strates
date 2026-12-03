@@ -1,5 +1,3 @@
-import '@fontsource/silkscreen/400.css';
-import '@fontsource/silkscreen/700.css';
 import '@fontsource/space-mono/400.css';
 import '@fontsource/space-mono/700.css';
 import './style.css';
@@ -103,6 +101,7 @@ function ecranRevelation(o, r) {
   </main>`;
   const carte = creerCarte(document.getElementById('carte'));
   const vrai = { lat: o.lat, lng: o.lng };
+  carte.definirAnnee(Math.round((o.annee_debut + o.annee_fin) / 2)); // noms de lieux de l'époque de l'objet
   carte.ligne(r.epingle, vrai);
   carte.distance(r.epingle, vrai, r.km);
   carte.piquet(r.epingle.lat, r.epingle.lng, partie.manche + 1, { etiquette: t('ton_piquet') });

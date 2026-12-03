@@ -1,5 +1,6 @@
 import objets from './objets.json';
 import pays from './pays.json';
+import { HISTORIQUES, PAYS_ACTUELS, PLAGE_DEFAUT } from './noms.js';
 import { t, getLang, nomPays } from './i18n.js';
 import { supabaseDispo } from './supa.js';
 
@@ -118,6 +119,12 @@ export function carre(lat, lng) {
   return 'ABCDEFGHIJKL'[c] + (l + 1);
 }
 
+/* tous les noms : historiques + pays actuels, chacun avec ses plages d'années */
+const ENTREES_NOMS = [
+  ...HISTORIQUES.map(([n, e, y, x, d, f, r]) => ({ n, e, y, x, r, pl: Array.isArray(d) ? d : [[d, f]] })),
+  ...pays.map(p => ({ ...p, pl: PAYS_ACTUELS[p.n] ?? PLAGE_DEFAUT }))
+];
+
 export class Carte {
   constructor(el, { onClick = null, zoomMax = 8 } = {}) {
     this.el = el; this.onClick = onClick; this.zoomMax = zoomMax;
@@ -129,15 +136,19 @@ export class Carte {
       + Array.from({ length: 8 }, (_, i) => `<u class="cl" style="left:0;top:${(i / 8) * 100}%;margin-top:14px">${i + 1}</u>`).join('');
     el.innerHTML = `<div class="monde"><img class="fond" src="${import.meta.env.BASE_URL}carte.svg" alt="" draggable="false" />${traits}${cases}
       <svg class="traits" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div class="noms"></div><div class="pions"></div></div>
-      <div class="zoom"><button type="button" data-z="1" aria-label="+">+</button><button type="button" data-z="-1" aria-label="-">&minus;</button></div>`;
+      <div class="zoom"><button type="button" data-z="1" aria-label="+">+</button><button type="button" data-z="-1" aria-label="-">&minus;</button></div>
+      <div class="an-carte" hidden></div>`;
     this.monde = el.querySelector('.monde'); this.svg = el.querySelector('.traits'); this.pions = el.querySelector('.pions');
-    this.noms = pays.map(p => {
+    this.an = 2000; // année dont on affiche les noms de lieux
+    this.noms = ENTREES_NOMS.map(p => {
       const { x, y } = versPct(p.y, p.x), d = document.createElement('div');
       d.className = 'nom-pays'; d.style.left = x + '%'; d.style.top = y + '%'; d.dataset.r = p.r;
       d.innerHTML = `<span>${echapper(nomPays(p))}</span>`;
+      d.plages = p.pl;
       el.querySelector('.noms').appendChild(d);
       return d;
     });
+    this.legendeAn = el.querySelector('.an-carte');
     el.querySelectorAll('.zoom button').forEach(b => {
       b.onpointerdown = e => e.stopPropagation();
       b.onpointerup = e => e.stopPropagation();
@@ -164,7 +175,15 @@ export class Carte {
     this.monde.style.transform = `translate(${this.tx}px,${this.ty}px) scale(${z})`;
     this.monde.style.setProperty('--inv', 1 / z);
     const zl = Math.log2((this.W0 * z) / 256), max = zl < 3 ? 2 : zl < 4 ? 4 : zl < 5 ? 6 : 99;
-    this.noms.forEach(n => (n.hidden = +n.dataset.r > max));
+    const an = this.an;
+    this.noms.forEach(n => (n.hidden = +n.dataset.r > max || !n.plages.some(([d, f]) => an >= d && an <= f)));
+  }
+  /* change l'époque des noms de lieux (année du curseur « quand ») */
+  definirAnnee(an) {
+    this.an = an;
+    this.legendeAn.textContent = t('noms_en', { n: annee(an) });
+    this.legendeAn.hidden = false;
+    this.appliquer();
   }
   centrer(lat, lng, z = this.z) {
     const { x, y } = versPct(lat, lng);

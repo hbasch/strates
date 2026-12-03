@@ -1,7 +1,7 @@
 /* STRATES v5 : bureau rétro. Fenêtres, ombres dures, trame noir et blanc, une seule couleur vive. */
 :root {
   --vert: #BEE3C8; --papier: #FFFDF5; --encre: #15130F; --gris: #5B574C; --orange: #FF5A1F;
-  --silk: "Silkscreen", monospace; --mono: "Space Mono", monospace;
+  --silk: "Space Mono", monospace; --mono: "Space Mono", monospace; /* --silk = police des titres et chiffres, Space Mono gras : plus lisible que Silkscreen */
 }
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; }
@@ -84,6 +84,7 @@ a { color: inherit; }
 .photo { position: relative; border: 2px solid var(--encre); background: var(--papier); overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .photo img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; user-select: none; }
 .photo.grande { position: absolute; inset: 0; }
+.photo.grande img { transform: scale(1.2); } /* l'objet remplit mieux le cadre (le clic ouvre la photo entière) */
 .photo.mini { width: 92px; height: 92px; flex: none; }
 .photo.mini img { width: 100%; height: 100%; object-fit: cover; }
 .photo.immense img { max-width: 92vw; max-height: 86vh; }
@@ -111,6 +112,7 @@ a { color: inherit; }
 .vrai i { width: 14px; height: 14px; border-radius: 50%; background: var(--orange); border: 2px solid var(--encre); display: block; }
 .tampon-ici { position: absolute; left: 28px; top: -14px; background: var(--orange); border: 2px solid var(--encre); padding: 0 8px; font: 700 14px var(--silk); transform: rotate(-4deg); }
 .dist { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); background: var(--encre); color: var(--papier); font: 700 11px var(--silk); padding: 2px 8px; white-space: nowrap; }
+.an-carte { position: absolute; left: 8px; bottom: 8px; z-index: 5; background: var(--papier); border: 2px solid var(--encre); box-shadow: 2px 2px 0 var(--encre); font: 700 12px var(--mono); padding: 2px 8px; pointer-events: none; }
 .zoom { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 6px; z-index: 5; }
 .zoom button { width: 28px; height: 28px; background: var(--papier); border: 2px solid var(--encre); box-shadow: 2px 2px 0 var(--encre); font: 700 16px var(--silk); cursor: pointer; padding: 0; line-height: 1; }
 

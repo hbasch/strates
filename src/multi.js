@@ -228,6 +228,7 @@ function ecranRevelation() {
   </main>`;
   const carte = creerCarte(document.getElementById('carte'));
   const vrai = { lat: o.lat, lng: o.lng }, points = [vrai];
+  carte.definirAnnee(Math.round((o.annee_debut + o.annee_fin) / 2)); // noms de lieux de l'époque de l'objet
   res.forEach(r => {
     if (!r.epingle) return;
     points.push(r.epingle);

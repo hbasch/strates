@@ -42,8 +42,9 @@ export function ecranDeviner(app, o, opts) {
   /* coupe : année choisie en cliquant / glissant / avec le clavier */
   const coupe = document.getElementById('coupe'), cadre = document.getElementById('cadre'), lbl = document.getElementById('annee');
   const bouton = document.getElementById('valider');
-  let an = 0;
+  let an = 0, carte = null;
   const maj = () => {
+    carte?.definirAnnee(an); // les noms de lieux de la carte suivent l'année choisie
     lbl.textContent = annee(an);
     cadre.style.setProperty('--p', anneeVersPos(an));
     coupe.setAttribute('aria-valuenow', an);
@@ -69,7 +70,7 @@ export function ecranDeviner(app, o, opts) {
   maj();
 
   /* carte : un clic pose le piquet */
-  const carte = creerCarte(document.getElementById('carte'), {
+  carte = creerCarte(document.getElementById('carte'), {
     onClick: ({ lat, lng }) => {
       if (fini) return;
       epingle = { lat, lng };
@@ -79,6 +80,8 @@ export function ecranDeviner(app, o, opts) {
       bouton.disabled = false;
     }
   });
+
+  carte.definirAnnee(an);
 
   const envoyer = () => {
     if (fini) return;
