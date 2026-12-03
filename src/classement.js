@@ -6,8 +6,10 @@ const aujourdhui = () => new Date().toISOString().slice(0, 10); // jour UTC, com
 
 /* Publie un score, renvoie l'id de la ligne (ou null si échec) */
 export async function publierScore(pseudo, score) {
-  const { data, error } = await getClient().from('scores').insert({ pseudo, score: Math.round(score) }).select('id').single();
-  return error ? null : data.id;
+  try {
+    const { data, error } = await getClient().from('scores').insert({ pseudo, score: Math.round(score) }).select('id').single();
+    return error || !data ? null : data.id;
+  } catch { return null; }
 }
 
 /* Écran classement : onglets « Aujourd'hui » / « Tous les temps », top 50.
@@ -32,7 +34,8 @@ export function ecranClassement(app, opts) {
     document.getElementById('retour').onclick = opts.retour;
     let q = getClient().from('scores').select('id,pseudo,score').order('score', { ascending: false }).limit(50);
     if (onglet === 'jour') q = q.eq('jour', aujourdhui());
-    const { data, error } = await q;
+    let data, error;
+    try { ({ data, error } = await q); } catch { error = true; }
     const liste = document.getElementById('liste');
     if (!liste) return;
     if (error) { liste.innerHTML = `<p>${t('impossible_charger')}</p>`; return; }

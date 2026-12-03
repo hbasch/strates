@@ -32,7 +32,8 @@ function accueil() {
   <main class="bureau">
     <div class="icones">${icone('salon', ICONES.salon, t('icone_salon'))}${icone('solo', ICONES.solo, t('icone_solo'))}${supabaseDispo() ? icone('classement', ICONES.classement, t('icone_classement')) : ''}</div>
     ${fenetre('BIENVENUE.TXT', `<h1>${t('accueil_titre')}</h1><p class="intro">${t('accueil_txt')}</p>
-      <div class="rang-btn"><button class="btn" id="solo">${t('ouvrir_partie')}</button><span class="gris">${t('accueil_info')}</span></div>`, { cls: 'f-bienvenue' })}
+      <div class="rang-btn"><button class="btn" id="solo">${t('ouvrir_partie')}</button><span class="gris">${t('accueil_info')}</span></div>
+      <div class="rang-btn"><button class="btn second" data-nav="salon">${t('ouvrir_salon')}</button></div>`, { cls: 'f-bienvenue' })}
     ${fenetre(t('coupe_accueil'), `<div class="coupe-deco">${COUCHES.map(c => `<div class="h-${c.id}"></div>`).join('')}${miniatures}</div>`, { cls: 'f-deco' })}
     <div class="tampon grand" style="left:590px;bottom:60px;transform:rotate(-12deg)"><span>${MANCHES}</span><b>${t('tampon_objets')}</b></div>
   </main>`;

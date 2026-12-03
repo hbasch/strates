@@ -3,7 +3,7 @@ import objetsEn from './objets.en.json';
 /* Textes de l'interface en français (par défaut) et en anglais. Choix gardé dans le navigateur. */
 const DICT = {
   fr: {
-    'menu.jouer': 'Jouer', 'menu.salon': 'Salon', 'menu.classement': 'Classement', 'menu.regles': 'Règles',
+    'menu.jouer': 'Jouer', 'menu.salon': 'Multijoueur', 'menu.classement': 'Classement', 'menu.regles': 'Règles',
     pts: 'PTS', manche_n: 'manche {n}/{nb}', av_jc: '{n} av. J.-C.', a: 'à',
     'couche.contemp': 'Contemp.', 'couche.moderne': 'Moderne', 'couche.moyen': 'Moyen Âge', 'couche.haut': 'Haut Moy. Âge',
     'couche.antique': 'Antiquité', 'couche.fer': 'Âge du fer', 'couche.bronze': 'Âge du bronze',
@@ -18,7 +18,7 @@ const DICT = {
     pas_de_reponse: 'pas de réponse', ta_manche: 'ta manche', voir_classement_final: 'Voir le classement',
     /* accueil */
     accueil_titre: 'OÙ ?<br>QUAND ?', accueil_txt: 'Cinq objets de musée sortent de terre. Dis où et à quelle époque ils ont été faits.',
-    ouvrir_partie: 'Partie solo', accueil_info: '5 manches · 60 objets', coupe_accueil: 'COUPE_DU_JOUR.DIG', icone_salon: 'Salon', icone_solo: 'Solo',
+    ouvrir_partie: 'Partie solo', accueil_info: '5 manches · 60 objets', coupe_accueil: 'COUPE_DU_JOUR.DIG', icone_salon: 'Multijoueur', ouvrir_salon: 'Multijoueur (salon entre amis)', icone_solo: 'Solo',
     icone_classement: 'Classement', tampon_objets: 'OBJETS',
     /* fin */
     partie_terminee: 'partie terminée', sur_50000: 'sur 50 000', legende_lieu: 'lieu', legende_epoque: 'époque',
@@ -46,7 +46,7 @@ const DICT = {
       <p><b>Score.</b> Lieu : 5000 moins la distance en km divisée par 2. Époque : 5000 si l'année est dans la fourchette de l'objet, sinon 5000 moins 5 points par année d'écart. Maximum 10 000 par manche, 50 000 par partie.</p>`
   },
   en: {
-    'menu.jouer': 'Play', 'menu.salon': 'Lobby', 'menu.classement': 'Ranking', 'menu.regles': 'Rules',
+    'menu.jouer': 'Play', 'menu.salon': 'Multiplayer', 'menu.classement': 'Ranking', 'menu.regles': 'Rules',
     pts: 'PTS', manche_n: 'round {n}/{nb}', av_jc: '{n} BC', a: 'to',
     'couche.contemp': 'Contemp.', 'couche.moderne': 'Modern', 'couche.moyen': 'Middle Ages', 'couche.haut': 'Early Mid. Ages',
     'couche.antique': 'Antiquity', 'couche.fer': 'Iron Age', 'couche.bronze': 'Bronze Age',
@@ -58,7 +58,7 @@ const DICT = {
     manche_suivante: 'Next round', voir_score: 'See my score', dans_fourchette: 'within the range', ans_ecart: '{n} years off',
     pas_de_reponse: 'no answer', ta_manche: 'your round', voir_classement_final: 'See the ranking',
     accueil_titre: 'WHERE?<br>WHEN?', accueil_txt: 'Five museum objects have come out of the ground. Tell where and when they were made.',
-    ouvrir_partie: 'Solo game', accueil_info: '5 rounds · 60 objects', coupe_accueil: 'TODAYS_CUT.DIG', icone_salon: 'Lobby', icone_solo: 'Solo',
+    ouvrir_partie: 'Solo game', accueil_info: '5 rounds · 60 objects', coupe_accueil: 'TODAYS_CUT.DIG', icone_salon: 'Multiplayer', ouvrir_salon: 'Multiplayer (lobby with friends)', icone_solo: 'Solo',
     icone_classement: 'Ranking', tampon_objets: 'OBJECTS',
     partie_terminee: 'game over', sur_50000: 'out of 50,000', legende_lieu: 'place', legende_epoque: 'period',
     partager_sous: 'your result, no spoilers', copier_resultat: 'Copy my result', copie: 'Copied!',

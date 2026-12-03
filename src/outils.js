@@ -178,16 +178,35 @@ export class Carte {
     this.z = z2; this.appliquer();
   }
   brancher() {
-    let dep = null;
-    this.el.onpointerdown = e => { dep = { x: e.clientX, y: e.clientY, tx: this.tx, ty: this.ty, bouge: false }; this.el.setPointerCapture(e.pointerId); };
+    const pts = new Map();
+    let dep = null, pinch = null, aPince = false;
+    const centre = () => { const [a, b] = [...pts.values()]; return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) || 1 }; };
+    this.el.onpointerdown = e => {
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      try { this.el.setPointerCapture(e.pointerId); } catch {}
+      if (pts.size === 1) { dep = { x: e.clientX, y: e.clientY, tx: this.tx, ty: this.ty, bouge: false }; aPince = false; }
+      else if (pts.size === 2) { aPince = true; dep = null; pinch = centre(); }
+    };
     this.el.onpointermove = e => {
+      if (!pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size >= 2 && pinch) {
+        const c = centre(), r = this.el.getBoundingClientRect();
+        this.tx += c.x - pinch.x; this.ty += c.y - pinch.y;
+        this.zoomer(c.d / pinch.d, c.x - r.left, c.y - r.top);
+        pinch = c; return;
+      }
       if (!dep) return;
       const dx = e.clientX - dep.x, dy = e.clientY - dep.y;
       if (!dep.bouge && Math.hypot(dx, dy) < 5) return;
       dep.bouge = true; this.tx = dep.tx + dx; this.ty = dep.ty + dy; this.appliquer();
     };
     this.el.onpointerup = e => {
-      const d = dep; dep = null;
+      pts.delete(e.pointerId);
+      if (pts.size === 1) { const [p] = [...pts.values()]; dep = { x: p.x, y: p.y, tx: this.tx, ty: this.ty, bouge: true }; pinch = null; return; }
+      if (pts.size) return;
+      const d = dep; dep = null; pinch = null;
+      if (aPince) { aPince = false; return; }
       if (!d || d.bouge || !this.onClick) return;
       const r = this.el.getBoundingClientRect();
       const x = ((e.clientX - r.left - this.el.clientLeft - this.tx) / (this.W0 * this.z)) * 100;
@@ -195,7 +214,7 @@ export class Carte {
       if (x < 0 || x > 100 || y < 0 || y > 100) return;
       this.onClick(depuisPct(x, y));
     };
-    this.el.onpointercancel = () => (dep = null);
+    this.el.onpointercancel = e => { pts.delete(e.pointerId); if (!pts.size) { dep = null; pinch = null; } };
     this.el.onwheel = e => {
       e.preventDefault();
       const r = this.el.getBoundingClientRect();
