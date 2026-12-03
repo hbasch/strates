@@ -40,7 +40,8 @@ Pas de compte : un pseudo gardé dans le navigateur.
 - Les clés Supabase "anon" vont dans un fichier .env, jamais dans git.
 
 ## Interface (maquettes dans /maquettes/v5)
-DESIGN FINAL : "Strates v5, bureau rétro". C'est la seule référence, les anciennes directions (A, B, v2, v3, v4) sont abandonnées.
+DESIGN ACTUEL (demande de l'utilisateur, remplace le bureau rétro v5) : style sobre "carnet de fouille / fiche de musée". Fond papier chaud #EDE8DC, fiches #FBF9F3 à filet fin 1 px, pas d'ombres dures ni de barres de titre rayées, un seul accent terre cuite #A8482A, titres en Newsreader (serif), texte en Inter, petites étiquettes en Space Mono, noms de lieux sur la carte en italique serif, coupe de terrain en couches de sédiments brun/sable avec hachures fines. Variables CSS dans src/style.css. Les maquettes v5 ne servent plus que pour la disposition des écrans ; ignore leurs couleurs, polices et ombres, et le détail "retro" ci-dessous.
+ANCIEN DESIGN (abandonné) : "Strates v5, bureau rétro".
 Fichiers de référence : maquettes/v5/ecrans/*.html (un HTML statique par écran, avec la carte carte.svg) et les captures .png du même dossier. Vue d'ensemble : maquettes/strates-v5-pc.png et maquettes/strates-v5-mobile.png. Ouvre les .html dans le navigateur et reprends leur HTML/CSS comme point de départ, ne réinvente pas le style.
 
 Écrans : accueil, manche, révélation, fin (score, détail, grille de partage), salon, manche-multi, classement (PC 1280x800) ; mobile-accueil, mobile-manche, mobile-revelation (390x844). PC d'abord, mobile après.

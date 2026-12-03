@@ -1,3 +1,8 @@
+import '@fontsource/newsreader/400.css';
+import '@fontsource/newsreader/600.css';
+import '@fontsource/newsreader/400-italic.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/600.css';
 import '@fontsource/space-mono/400.css';
 import '@fontsource/space-mono/700.css';
 import './style.css';
@@ -13,11 +18,11 @@ let partie; // { objets, manche, total, resultats }
 let rafraichir = null; // redessine l'écran courant (changement de langue)
 const ecran = f => { rafraichir = f; f(); };
 
-const BOL = `<svg role="img" aria-label="" width="46" height="40" viewBox="0 0 230 200" fill="#FFFDF5" stroke="#15130F" stroke-width="4" stroke-linejoin="round"><path d="M20 70 Q115 40 210 70 Q200 160 115 175 Q30 160 20 70Z"/><path d="M20 70 Q115 100 210 70" fill="none"/><path d="M70 120 q15 -12 30 0 q-15 12 -30 0z M130 128 q15 -12 30 0 q-15 12 -30 0z" fill="#15130F"/><path d="M85 175 h60 v12 h-60z"/></svg>`;
+const BOL = `<svg role="img" aria-label="" width="46" height="40" viewBox="0 0 230 200" fill="#FBF9F3" stroke="#26221C" stroke-width="4" stroke-linejoin="round"><path d="M20 70 Q115 40 210 70 Q200 160 115 175 Q30 160 20 70Z"/><path d="M20 70 Q115 100 210 70" fill="none"/><path d="M70 120 q15 -12 30 0 q-15 12 -30 0z M130 128 q15 -12 30 0 q-15 12 -30 0z" fill="#26221C"/><path d="M85 175 h60 v12 h-60z"/></svg>`;
 const ICONES = {
-  salon: '<svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#15130F" stroke-width="3" stroke-linejoin="round"><path d="M4 10h10l3 4h15v16H4z" fill="#FF5A1F"/></svg>',
-  solo: '<svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#15130F" stroke-width="3" stroke-linejoin="round"><rect x="6" y="6" width="24" height="24" fill="#FF5A1F"/><circle cx="13" cy="13" r="2" fill="#15130F"/><circle cx="23" cy="23" r="2" fill="#15130F"/><circle cx="18" cy="18" r="2" fill="#15130F"/></svg>',
-  classement: '<svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#15130F" stroke-width="3" stroke-linejoin="round"><path d="M10 5h16v10a8 8 0 0 1-16 0z" fill="#FF5A1F"/><path d="M18 23v6M11 31h14"/></svg>'
+  salon: '<svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#26221C" stroke-width="3" stroke-linejoin="round"><path d="M4 10h10l3 4h15v16H4z" fill="#A8482A"/></svg>',
+  solo: '<svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#26221C" stroke-width="3" stroke-linejoin="round"><rect x="6" y="6" width="24" height="24" fill="#A8482A"/><circle cx="13" cy="13" r="2" fill="#26221C"/><circle cx="23" cy="23" r="2" fill="#26221C"/><circle cx="18" cy="18" r="2" fill="#26221C"/></svg>',
+  classement: '<svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#26221C" stroke-width="3" stroke-linejoin="round"><path d="M10 5h16v10a8 8 0 0 1-16 0z" fill="#A8482A"/><path d="M18 23v6M11 31h14"/></svg>'
 };
 const icone = (nav, svg, nom) => `<div class="icone" data-nav="${nav}"><div class="icone-carre">${svg}</div><span>${nom}</span></div>`;
 
